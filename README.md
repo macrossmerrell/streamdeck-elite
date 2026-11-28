@@ -13,6 +13,26 @@ This release upgrades the plugin's underlying `EliteJournalReader` library (the 
 Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases
 
 ---
+## New & Updated Features (v4.1.3)
+
+### ✏️ Updated: Static Button — Image, Text, Color & Position
+The Static Button now has the same display options as the plugin's other buttons:
+
+- **Image** — an optional background image, shown behind any text.
+- **Top Text / Bottom Text** — two independent text fields, each with its own **Text Color**, vertical **Position**, and **Bold** toggle, so text works with two-part images (e.g. a different color or weight for each half).
+- Text still draws on a plain black background when no image is set, instead of disappearing — the same fix already applied to the other text-drawing buttons.
+
+### 🛠️ Fixed: Planet Info Button not using its 4th text line
+Atmosphere descriptions with two prefix words (e.g. `"hot thick silicate vapour"`) were cramming both prefix words onto a single line, even though the button has room for a fourth line. `"thick"` is now recognized as its own prefix alongside `"hot"`/`"thin"`, and each prefix word gets its own line, so this example now renders as:
+
+```
+HOT
+THICK
+SILICATE
+VAPOUR
+```
+
+---
 ## Bug Fix Release (v4.1.2)
 
 This is a bug fix release. There are no new buttons or settings, and it is a drop-in update for v4.1.1.
