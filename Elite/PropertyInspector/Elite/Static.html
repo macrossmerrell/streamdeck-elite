@@ -211,6 +211,52 @@
         </div>
     </div>
 
+    <hr>
+
+    <div class="sdpi-item" id="dvImage">
+        <div class="sdpi-item-label" onclick="clearFileName('image');">Image</div>
+        <div class="sdpi-item-group file" id="filepickergroup2">
+            <input class="sdpi-item-value sdProperty sdFile" type="file" id="image" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+            <label class="sdpi-file-info " for="image" id="imageFilename">No file...</label>
+            <label class="sdpi-file-label" for="image">Choose file...</label>
+        </div>
+    </div>
+
+    <div class="sdpi-item">
+        <div class="sdpi-item-label">Text</div>
+        <textarea class="sdpi-item-value sdProperty" id="text" oninput="setSettings()" rows="2" style="resize:vertical;"></textarea>
+    </div>
+
+    <div type="color" class="sdpi-item">
+        <div class="sdpi-item-label">Text Color</div>
+        <input class="sdpi-item-value sdProperty" type="color" id="textColor" oninput="setSettings()">
+    </div>
+
+    <div class="sdpi-item">
+        <div class="sdpi-item-label">Position</div>
+        <select class="sdpi-item-value select sdProperty" id="textVerticalPosition" oninput="setSettings()">
+            <option value="5">Very Top</option>
+            <option value="14">Top</option>
+            <option value="34">Top-Middle</option>
+            <option value="60">Upper Middle</option>
+            <option value="80" selected>Center</option>
+            <option value="100">Lower Middle</option>
+            <option value="128">Bottom</option>
+            <option value="144">Lower Bottom</option>
+            <option value="160">Very Bottom</option>
+            <option value="175">Near Edge</option>
+            <option value="190">Edge</option>
+        </select>
+    </div>
+
+    <div class="sdpi-item">
+        <div class="sdpi-item-label">Bold</div>
+        <select class="sdpi-item-value select sdProperty" id="textBold" oninput="setSettings()">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+    </div>
+
 </div>
 </body>
 </html>
