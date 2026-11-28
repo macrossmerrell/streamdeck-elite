@@ -30,10 +30,11 @@ namespace Elite.Buttons
                     TopText = string.Empty,
                     TopTextColor = "#ffffff",
                     TopTextVerticalPosition = "5",
+                    TopTextBold = "true",
                     BottomText = string.Empty,
                     BottomTextColor = "#ffffff",
                     BottomTextVerticalPosition = "190",
-                    TextBold = "true"
+                    BottomTextBold = "true"
 				};
 
                 return instance;
@@ -59,6 +60,9 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "topTextVerticalPosition")]
             public string TopTextVerticalPosition { get; set; }
 
+            [JsonProperty(PropertyName = "topTextBold")]
+            public string TopTextBold { get; set; }
+
             [JsonProperty(PropertyName = "bottomText")]
             public string BottomText { get; set; }
 
@@ -68,8 +72,8 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "bottomTextVerticalPosition")]
             public string BottomTextVerticalPosition { get; set; }
 
-            [JsonProperty(PropertyName = "textBold")]
-            public string TextBold { get; set; }
+            [JsonProperty(PropertyName = "bottomTextBold")]
+            public string BottomTextBold { get; set; }
 
 		}
 
@@ -164,7 +168,8 @@ namespace Elite.Buttons
 
             try
             {
-                var bold = settings.TextBold == "true";
+                var topBold = settings.TopTextBold == "true";
+                var bottomBold = settings.BottomTextBold == "true";
                 var topPos = double.TryParse(settings.TopTextVerticalPosition, out double tp) ? tp : 5.0;
                 var bottomPos = double.TryParse(settings.BottomTextVerticalPosition, out double bp) ? bp : 190.0;
 
@@ -175,8 +180,8 @@ namespace Elite.Buttons
                         if (_image == null)
                             graphics.Clear(Color.Black);
 
-                        TextFit.DrawFittedText(graphics, settings.TopText, _topTextBrush.Color, topPos, bold, bitmap.Width);
-                        TextFit.DrawFittedText(graphics, settings.BottomText, _bottomTextBrush.Color, bottomPos, bold, bitmap.Width);
+                        TextFit.DrawFittedText(graphics, settings.TopText, _topTextBrush.Color, topPos, topBold, bitmap.Width);
+                        TextFit.DrawFittedText(graphics, settings.BottomText, _bottomTextBrush.Color, bottomPos, bottomBold, bitmap.Width);
                     }
 
                     imgBase64 = BarRaider.SdTools.Tools.ImageToBase64(bitmap, true);
@@ -197,7 +202,8 @@ namespace Elite.Buttons
             if (string.IsNullOrEmpty(settings.TopTextVerticalPosition)) settings.TopTextVerticalPosition = "5";
             if (string.IsNullOrEmpty(settings.BottomTextColor)) settings.BottomTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.BottomTextVerticalPosition)) settings.BottomTextVerticalPosition = "190";
-            if (string.IsNullOrEmpty(settings.TextBold)) settings.TextBold = "true";
+            if (string.IsNullOrEmpty(settings.TopTextBold)) settings.TopTextBold = "true";
+            if (string.IsNullOrEmpty(settings.BottomTextBold)) settings.BottomTextBold = "true";
 
             try
             {
