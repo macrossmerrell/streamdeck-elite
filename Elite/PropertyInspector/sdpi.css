@@ -1480,6 +1480,17 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
+/* Form controls don't inherit font-family from the page by default (a long-
+   standing browser quirk - the UA stylesheet gives them their own "control
+   font" instead), so every text typed into a field was rendering in the
+   browser's generic fallback regardless of the body rule above. */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
 .sdpi-item[type="group"] > .sdpi-item-label,
 .sdpi-item[type="group"].sdpi-item-label {
   letter-spacing: 0.2px;
@@ -1507,6 +1518,72 @@ body {
 label.sdpi-file-label {
   white-space: nowrap;
   flex: none;
+}
+
+/* ===================== Elite: label-above field layout ===================== */
+/* The stock layout puts a fixed ~94px-wide right-aligned label to the LEFT of
+   every field, which wastes width badly in the real ~280px-wide property
+   inspector panel - barely anything is left for the field itself once that
+   label column and its margins come out. Stacks the label above its field
+   instead, so the field gets (nearly) the full panel width. Row-shaped
+   fields (checkboxes, radios, range sliders, meters/progress, lists/
+   carousels) and our own card headings keep their side-by-side layout -
+   restored below, after the blanket rule, since an attribute selector like
+   [type="checkbox"] is always more specific than the plain .sdpi-item class
+   it's overriding. */
+
+.sdpi-item {
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.sdpi-item-label {
+  width: auto;
+  text-align: left;
+  padding-right: 0;
+  margin-bottom: 4px;
+}
+
+.sdpi-item-value,
+.sdpi-item > select,
+.sdpi-item > textarea,
+.sdpi-item > input:not([type="color"]),
+.sdpi-item > .sdpi-item-group {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.sdpi-item > input[type="color"] {
+  margin-left: 0;
+}
+
+.sdpi-item[type="checkbox"],
+.sdpi-item[type="radio"],
+.sdpi-item[type="range"],
+.sdpi-item[type="meter"],
+.sdpi-item[type="progress"],
+.sdpi-item[type="list"],
+.sdpi-item[type="carousel"],
+.sdpi-item[type="group"] {
+  flex-direction: row;
+  align-items: center;
+}
+
+.sdpi-item[type="checkbox"] > .sdpi-item-label,
+.sdpi-item[type="radio"] > .sdpi-item-label,
+.sdpi-item[type="range"] > .sdpi-item-label,
+.sdpi-item[type="meter"] > .sdpi-item-label,
+.sdpi-item[type="progress"] > .sdpi-item-label,
+.sdpi-item[type="list"] > .sdpi-item-label,
+.sdpi-item[type="carousel"] > .sdpi-item-label {
+  width: 94px;
+  text-align: right;
+  padding-right: 4px;
+  margin-bottom: 0;
 }
 
 /* ===================== Elite: modernized controls ===================== */
