@@ -223,29 +223,56 @@
     </div>
 
     <div class="sdpi-item">
-        <div class="sdpi-item-label">Text</div>
-        <textarea class="sdpi-item-value sdProperty" id="text" oninput="setSettings()" rows="2" style="resize:vertical;"></textarea>
+        <div class="sdpi-item-label">Top Text</div>
+        <textarea class="sdpi-item-value sdProperty" id="topText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
     </div>
 
     <div type="color" class="sdpi-item">
-        <div class="sdpi-item-label">Text Color</div>
-        <input class="sdpi-item-value sdProperty" type="color" id="textColor" oninput="setSettings()">
+        <div class="sdpi-item-label">Top Text Color</div>
+        <input class="sdpi-item-value sdProperty" type="color" id="topTextColor" oninput="setSettings()">
     </div>
 
     <div class="sdpi-item">
-        <div class="sdpi-item-label">Position</div>
-        <select class="sdpi-item-value select sdProperty" id="textVerticalPosition" oninput="setSettings()">
-            <option value="5">Very Top</option>
+        <div class="sdpi-item-label">Top Text Position</div>
+        <select class="sdpi-item-value select sdProperty" id="topTextVerticalPosition" oninput="setSettings()">
+            <option value="5" selected>Very Top</option>
             <option value="14">Top</option>
             <option value="34">Top-Middle</option>
             <option value="60">Upper Middle</option>
-            <option value="80" selected>Center</option>
+            <option value="80">Center</option>
             <option value="100">Lower Middle</option>
             <option value="128">Bottom</option>
             <option value="144">Lower Bottom</option>
             <option value="160">Very Bottom</option>
             <option value="175">Near Edge</option>
             <option value="190">Edge</option>
+        </select>
+    </div>
+
+    <div class="sdpi-item">
+        <div class="sdpi-item-label">Bottom Text</div>
+        <textarea class="sdpi-item-value sdProperty" id="bottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+    </div>
+
+    <div type="color" class="sdpi-item">
+        <div class="sdpi-item-label">Bottom Text Color</div>
+        <input class="sdpi-item-value sdProperty" type="color" id="bottomTextColor" oninput="setSettings()">
+    </div>
+
+    <div class="sdpi-item">
+        <div class="sdpi-item-label">Bottom Text Position</div>
+        <select class="sdpi-item-value select sdProperty" id="bottomTextVerticalPosition" oninput="setSettings()">
+            <option value="5">Very Top</option>
+            <option value="14">Top</option>
+            <option value="34">Top-Middle</option>
+            <option value="60">Upper Middle</option>
+            <option value="80">Center</option>
+            <option value="100">Lower Middle</option>
+            <option value="128">Bottom</option>
+            <option value="144">Lower Bottom</option>
+            <option value="160">Very Bottom</option>
+            <option value="175">Near Edge</option>
+            <option value="190" selected>Edge</option>
         </select>
     </div>
 

@@ -27,9 +27,12 @@ namespace Elite.Buttons
                     Function = string.Empty,
                     ClickSoundFilename = string.Empty,
                     ImageFilename = string.Empty,
-                    Text = string.Empty,
-                    TextColor = "#ffffff",
-                    TextVerticalPosition = "80",
+                    TopText = string.Empty,
+                    TopTextColor = "#ffffff",
+                    TopTextVerticalPosition = "5",
+                    BottomText = string.Empty,
+                    BottomTextColor = "#ffffff",
+                    BottomTextVerticalPosition = "190",
                     TextBold = "true"
 				};
 
@@ -47,14 +50,23 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "image")]
             public string ImageFilename { get; set; }
 
-            [JsonProperty(PropertyName = "text")]
-            public string Text { get; set; }
+            [JsonProperty(PropertyName = "topText")]
+            public string TopText { get; set; }
 
-            [JsonProperty(PropertyName = "textColor")]
-            public string TextColor { get; set; }
+            [JsonProperty(PropertyName = "topTextColor")]
+            public string TopTextColor { get; set; }
 
-            [JsonProperty(PropertyName = "textVerticalPosition")]
-            public string TextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "topTextVerticalPosition")]
+            public string TopTextVerticalPosition { get; set; }
+
+            [JsonProperty(PropertyName = "bottomText")]
+            public string BottomText { get; set; }
+
+            [JsonProperty(PropertyName = "bottomTextColor")]
+            public string BottomTextColor { get; set; }
+
+            [JsonProperty(PropertyName = "bottomTextVerticalPosition")]
+            public string BottomTextVerticalPosition { get; set; }
 
             [JsonProperty(PropertyName = "textBold")]
             public string TextBold { get; set; }
@@ -67,6 +79,8 @@ namespace Elite.Buttons
         private Bitmap _image = null;
         private bool _imageIsGif = false;
         private string _imageFile;
+        private SolidBrush _topTextBrush = new SolidBrush(Color.White);
+        private SolidBrush _bottomTextBrush = new SolidBrush(Color.White);
 
 
 		public Static(SDConnection connection, InitialPayload payload) : base(connection, payload)
@@ -132,7 +146,7 @@ namespace Elite.Buttons
 
         private async Task HandleDisplay()
         {
-            if (string.IsNullOrEmpty(settings.Text))
+            if (string.IsNullOrEmpty(settings.TopText) && string.IsNullOrEmpty(settings.BottomText))
             {
                 if (!string.IsNullOrEmpty(_imageFile))
                     await Connection.SetImageAsync(_imageFile);
@@ -150,10 +164,9 @@ namespace Elite.Buttons
 
             try
             {
-                var converter = new ColorConverter();
-                var textColor = string.IsNullOrEmpty(settings.TextColor) ? Color.White : (Color)converter.ConvertFromString(settings.TextColor);
-                var vertPos = double.TryParse(settings.TextVerticalPosition, out double vp) ? vp : 80.0;
                 var bold = settings.TextBold == "true";
+                var topPos = double.TryParse(settings.TopTextVerticalPosition, out double tp) ? tp : 5.0;
+                var bottomPos = double.TryParse(settings.BottomTextVerticalPosition, out double bp) ? bp : 190.0;
 
                 using (var bitmap = _image != null ? new Bitmap(_image) : new Bitmap(256, 256))
                 {
@@ -162,7 +175,8 @@ namespace Elite.Buttons
                         if (_image == null)
                             graphics.Clear(Color.Black);
 
-                        TextFit.DrawFittedText(graphics, settings.Text, textColor, vertPos, bold, bitmap.Width);
+                        TextFit.DrawFittedText(graphics, settings.TopText, _topTextBrush.Color, topPos, bold, bitmap.Width);
+                        TextFit.DrawFittedText(graphics, settings.BottomText, _bottomTextBrush.Color, bottomPos, bold, bitmap.Width);
                     }
 
                     imgBase64 = BarRaider.SdTools.Tools.ImageToBase64(bitmap, true);
@@ -179,9 +193,22 @@ namespace Elite.Buttons
 
         private void InitializeSettings()
         {
-            if (string.IsNullOrEmpty(settings.TextColor)) settings.TextColor = "#ffffff";
-            if (string.IsNullOrEmpty(settings.TextVerticalPosition)) settings.TextVerticalPosition = "80";
+            if (string.IsNullOrEmpty(settings.TopTextColor)) settings.TopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.TopTextVerticalPosition)) settings.TopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.BottomTextColor)) settings.BottomTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.BottomTextVerticalPosition)) settings.BottomTextVerticalPosition = "190";
             if (string.IsNullOrEmpty(settings.TextBold)) settings.TextBold = "true";
+
+            try
+            {
+                var converter = new ColorConverter();
+                _topTextBrush = new SolidBrush((Color)converter.ConvertFromString(settings.TopTextColor));
+                _bottomTextBrush = new SolidBrush((Color)converter.ConvertFromString(settings.BottomTextColor));
+            }
+            catch (Exception ex)
+            {
+                Logger.Instance.LogMessage(TracingLevel.FATAL, "Static InitializeSettings " + ex);
+            }
 
             _clickSound = null;
             if (File.Exists(settings.ClickSoundFilename))
