@@ -1468,6 +1468,40 @@ input[type=range].vHorizon {
 }
 */
 
+/* ===================== Elite: modernized controls ===================== */
+/* Rounds every button/select/file-picker that already uses the stock
+   --sdpi-borderradius token (was a sharp 0px), and extends the same rounding
+   to text inputs, textareas, the color swatch and our own additions above,
+   which didn't use that token at all. Inspired by discussions/19. */
+
+html {
+  --sdpi-borderradius: 6px;
+}
+
+input:not([type="range"]):not([type="color"]),
+textarea,
+.sdpi-file-info {
+  border-radius: 4px !important;
+}
+
+input[type="color"] {
+  border-radius: 6px;
+  border: 1px solid var(--sdpi-bordercolor);
+}
+
+label.sdpi-file-label,
+input[type="file"]::-webkit-file-upload-button,
+button,
+select {
+  transition: filter 0.1s ease-out;
+}
+
+label.sdpi-file-label:hover,
+button:hover,
+select:hover {
+  filter: brightness(1.12);
+}
+
 /* ===================== Elite: taller text fields ===================== */
 /* The stock ".sdpi-item > *:not(.sdpi-item-label)..." rule clamps every direct
    child - textareas included - to a single 26px line regardless of its "rows"
@@ -1533,15 +1567,15 @@ hr {
 .sdpi-file-preview {
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: 1 1 100%;
-  margin-top: 6px;
+  margin-top: 8px;
   margin-left: 100px;
-  padding: 6px;
-  max-width: 220px;
+  padding: 8px;
+  max-width: 240px;
   background-color: var(--sdpi-background);
   border: 1px solid var(--sdpi-bordercolor);
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .sdpi-file-preview.visible {
@@ -1549,11 +1583,11 @@ hr {
 }
 
 .sdpi-file-preview img {
-  width: 36px;
-  height: 36px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
   background-color: rgba(0, 0, 0, 0.25);
-  border-radius: 3px;
+  border-radius: 5px;
   flex: none;
 }
 
