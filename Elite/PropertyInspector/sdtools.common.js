@@ -202,6 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
     promoteCommentSections();
     normalizeGroupCards();
     colorizeGroupCards();
+    subdivideCardFields();
 });
 
 /** GROUP CARD COLOR-CODING (Elite) */
@@ -243,6 +244,66 @@ function colorizeGroupCards() {
         group.style.setProperty("--card-accent", color);
         group.style.setProperty("--card-tint", eliteHexToRgba(color, 0.07));
         label.setAttribute("data-initial", title.charAt(0).toUpperCase());
+    });
+}
+
+/** FIELD SUB-CARDS (Elite) */
+/* Groups a card's own fields into smaller boxed "sub-cards" (Image, Top Text
+   + its color/position/bold, Bottom Text + ..., etc.) instead of one long
+   flat list, by comparing each field's own label text - no per-button
+   mapping to maintain, since the labels already follow a consistent
+   "Top Text", "Top Text Color", "Top Text Position" style naming pattern
+   throughout the plugin. Any leading word shared by every field in a card
+   (e.g. "Oxygen" on OnFootExploration's per-gas fields) is stripped first so
+   grouping is driven by the next distinguishing word instead. */
+
+function eliteFieldLabelWords(item) {
+    var label = item.querySelector(":scope > .sdpi-item-label");
+    var text = label ? label.textContent.replace(/:\s*$/, "").trim() : "";
+    return text.length ? text.split(/\s+/) : [];
+}
+
+function subdivideCardFields() {
+    var innerGroups = document.querySelectorAll('.sdpi-item[type="group"] > .sdpi-item-group');
+
+    Array.prototype.forEach.call(innerGroups, function (inner) {
+        var items = Array.prototype.filter.call(inner.children, function (el) {
+            return el.classList.contains("sdpi-item");
+        });
+        if (items.length < 2) return;
+
+        var wordLists = items.map(eliteFieldLabelWords);
+
+        var commonLen = 0;
+        for (var i = 0; i < wordLists[0].length; i++) {
+            var word = wordLists[0][i].toLowerCase();
+            var sharedByAll = wordLists.every(function (words) {
+                return (words[i] || "").toLowerCase() === word;
+            });
+            if (!sharedByAll) break;
+            commonLen++;
+        }
+
+        var keys = wordLists.map(function (words) {
+            var trimmed = words.length > commonLen ? words.slice(commonLen) : words;
+            return (trimmed[0] || "").toLowerCase();
+        });
+
+        var i = 0;
+        while (i < items.length) {
+            var key = keys[i];
+            var j = i;
+            while (j < items.length && keys[j] === key) j++;
+
+            var subcard = document.createElement("div");
+            subcard.className = "sdpi-subcard";
+            items[i].parentElement.insertBefore(subcard, items[i]);
+            for (var m = i; m < j; m++) {
+                subcard.appendChild(items[m]);
+            }
+
+            i = j;
+        }
     });
 }
 

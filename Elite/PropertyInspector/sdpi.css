@@ -1712,6 +1712,31 @@ textarea.sdpi-item-value,
   margin-top: 2px;
 }
 
+/* ===================== Elite: field sub-cards ===================== */
+/* See subdivideCardFields() in sdtools.common.js - wraps related fields
+   (Image, Top Text + its color/position/bold, ...) in their own boxed
+   "sub-card" within the section card, instead of one long flat list. */
+
+.sdpi-subcard {
+  margin-top: 22px;
+  padding: 12px 12px 14px;
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.sdpi-subcard:first-child {
+  margin-top: 2px;
+}
+
+.sdpi-subcard > .sdpi-item {
+  margin-top: 22px !important;
+}
+
+.sdpi-subcard > .sdpi-item:first-child {
+  margin-top: 0 !important;
+}
+
 /* A manual <hr> between ungrouped items reads the same as the card border above,
    so give it a little more breathing room too. */
 hr {
@@ -1733,9 +1758,11 @@ hr {
   gap: 10px;
   flex: 1 1 100%;
   margin-top: 8px;
-  margin-left: 100px;
+  margin-left: 0;
   padding: 8px;
-  max-width: 240px;
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
   background-color: var(--sdpi-background);
   border: 1px solid var(--sdpi-bordercolor);
   border-radius: 6px;
