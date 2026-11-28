@@ -1,9 +1,3 @@
-/* Elite: a friendlier, rounder typeface than the stock system font stack. @import
-   must precede every other rule in the file (enforced even though the override
-   that uses it, body { font-family: ... }, lives further down so it can win the
-   cascade against the stock html,body rule declared later in this same file). */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
-
 .linkspan {
     cursor: pointer;
     color: #7397d2;
@@ -1475,11 +1469,44 @@ input[type=range].vHorizon {
 */
 
 /* ===================== Elite: friendlier typeface ===================== */
-/* Overrides the stock html,body rule declared earlier in this file; relies on
-   the @import at the top of this file for the Outfit font itself. */
+/* Overrides the stock html,body rule declared earlier in this file. A Google
+   Fonts @import was tried here first, but it silently failed to load inside
+   the real Stream Deck property inspector (network/CSP in that embedded
+   webview - it worked fine in a plain browser), leaving text on the generic
+   fallback with no visible change. Named local system fonts instead, which
+   render identically everywhere with no network dependency. */
 
 body {
-  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+.sdpi-item[type="group"] > .sdpi-item-label,
+.sdpi-item[type="group"].sdpi-item-label {
+  letter-spacing: 0.2px;
+}
+
+/* ===================== Elite: fix file-picker overflow ===================== */
+/* The stock .sdpi-file-info has a 132px min-width floor and .sdpi-item-group.file
+   a fixed 232px width, which together overflow the real (narrow, ~280px) Stream
+   Deck property inspector panel - the "Choose file..." button wraps mid-word and
+   gets clipped off the right edge. Lets the path box shrink (its own overflow:
+   hidden + ellipsis already handles long paths) and keeps the button one line. */
+
+.sdpi-item-group.file {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sdpi-file-info {
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 1 1 auto;
+}
+
+label.sdpi-file-label {
+  white-space: nowrap;
+  flex: none;
 }
 
 /* ===================== Elite: modernized controls ===================== */
@@ -1622,11 +1649,11 @@ hr {
 }
 
 .sdpi-file-preview img {
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
   background-color: rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
+  border-radius: 6px;
   flex: none;
 }
 
