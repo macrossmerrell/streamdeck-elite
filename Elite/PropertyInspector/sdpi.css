@@ -1467,3 +1467,101 @@ input[type=range].vHorizon {
   margin: 4px 0px;
 }
 */
+
+/* ===================== Elite: grouped section "cards" ===================== */
+/* Purely additive - only styles the existing [type="group"] wrapper + its nested
+   .sdpi-item-group that several buttons (Alert, Odyssey Ship Status, On Foot
+   Exploration, Route Adv) already use. No markup changes needed. Inspired by
+   https://github.com/macrossmerrell/streamdeck-elite/discussions/19 */
+
+.sdpi-item[type="group"] {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding: 10px 12px 12px 12px;
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--sdpi-bordercolor);
+  border-radius: 6px;
+}
+
+.sdpi-item[type="group"]:first-child {
+  margin-top: 4px;
+}
+
+.sdpi-item[type="group"] > .sdpi-item-label,
+.sdpi-item[type="group"].sdpi-item-label {
+  font-size: 10pt;
+  margin-bottom: 8px;
+  padding-left: 0px;
+  color: var(--sdpi-color);
+}
+
+.sdpi-item[type="group"] .sdpi-item {
+  margin-top: 6px;
+}
+
+.sdpi-item[type="group"] .sdpi-item:first-child {
+  margin-top: 2px;
+}
+
+/* A manual <hr> between ungrouped items reads the same as the card border above,
+   so give it a little more breathing room too. */
+hr {
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+
+/* ===================== Elite: file picker image preview ===================== */
+/* See updateFilePreview() in sdtools.common.js. Hidden until a previewable image
+   path is set. */
+
+.sdpi-item-has-preview {
+  flex-wrap: wrap;
+}
+
+.sdpi-file-preview {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 100%;
+  margin-top: 6px;
+  margin-left: 100px;
+  padding: 6px;
+  max-width: 220px;
+  background-color: var(--sdpi-background);
+  border: 1px solid var(--sdpi-bordercolor);
+  border-radius: 4px;
+}
+
+.sdpi-file-preview.visible {
+  display: flex;
+}
+
+.sdpi-file-preview img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
+  flex: none;
+}
+
+.sdpi-file-preview-info {
+  overflow: hidden;
+}
+
+.sdpi-file-preview-title {
+  font-size: 8pt;
+  font-weight: 600;
+  color: #8a8a8a;
+}
+
+.sdpi-file-preview-name {
+  font-size: 8pt;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.sdpi-file-preview-dims {
+  font-size: 8pt;
+  color: #8a8a8a;
+}

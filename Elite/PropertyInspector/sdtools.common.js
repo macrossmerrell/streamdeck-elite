@@ -70,6 +70,7 @@ function loadConfiguration(payload) {
                 if (!elemFile.innerText) {
                     elemFile.innerText = "No file...";
                 }
+                updateFilePreview(key, payload[key]);
             }
             else { // Normal value
                 elem.value = payload[key];
@@ -106,15 +107,16 @@ function clearFileName(id) {
         else { // Normal value
             payload[key] = elem.value;
         }
-        
+
         if (key == id)
         {
           elem.value = null;
           payload[key] = null;
           var elemFile = document.getElementById(id + "Filename");
           elemFile.innerText = null;
+          updateFilePreview(id, null);
         }
-        
+
         console.log("Save: " + key + "<=" + payload[key]);
     });
     setSettingsToPlugin(payload);
@@ -140,6 +142,7 @@ function setSettings() {
                 // Set value on initial file selection
                 elemFile.innerText = elem.value;
             }
+            updateFilePreview(key, payload[key]);
         }
         else { // Normal value
             payload[key] = elem.value;
@@ -268,6 +271,70 @@ function addDynamicStyles(clrs) {
     `;
     document.body.appendChild(node);
 };
+
+/** FILE PREVIEW (Elite) */
+/* Shows a small thumbnail + dimensions under a file picker once an image path is
+   set, without needing any markup changes in the individual Property Inspector
+   HTML files - see discussions/19. Skipped for non-image files (e.g. .wav click
+   sounds, which also use the sdFile class). */
+
+var ELITE_PREVIEWABLE_IMAGE_EXT = /\.(png|jpe?g|gif|bmp|ico|tiff?)$/i;
+
+function getOrCreateFilePreview(id) {
+    var existing = document.getElementById(id + "Preview");
+    if (existing) return existing;
+
+    var fileElem = document.getElementById(id);
+    if (!fileElem) return null;
+
+    var group = fileElem.closest(".sdpi-item-group.file") || fileElem.parentElement;
+    if (!group || !group.parentElement) return null;
+
+    // The file group's parent .sdpi-item lays its children out in a row; wrap it so the
+    // preview drops to its own line below the picker instead of squeezing in beside it.
+    group.parentElement.classList.add("sdpi-item-has-preview");
+
+    var preview = document.createElement("div");
+    preview.id = id + "Preview";
+    preview.className = "sdpi-file-preview";
+    preview.innerHTML =
+        '<img id="' + id + 'PreviewImg">' +
+        '<div class="sdpi-file-preview-info">' +
+            '<div class="sdpi-file-preview-title">Image preview</div>' +
+            '<div class="sdpi-file-preview-name" id="' + id + 'PreviewName"></div>' +
+            '<div class="sdpi-file-preview-dims" id="' + id + 'PreviewDims"></div>' +
+        '</div>';
+
+    group.parentElement.insertBefore(preview, group.nextSibling);
+    return preview;
+}
+
+function updateFilePreview(id, path) {
+    var preview = getOrCreateFilePreview(id);
+    if (!preview) return;
+
+    if (!path || !ELITE_PREVIEWABLE_IMAGE_EXT.test(path)) {
+        preview.classList.remove("visible");
+        return;
+    }
+
+    var img = document.getElementById(id + "PreviewImg");
+    var nameEl = document.getElementById(id + "PreviewName");
+    var dimsEl = document.getElementById(id + "PreviewDims");
+
+    var normalized = path.replace(/\\/g, "/");
+    var url = "file:///" + encodeURI(normalized).replace(/#/g, "%23");
+
+    img.onload = function () {
+        dimsEl.innerText = img.naturalWidth + " × " + img.naturalHeight + " px";
+        preview.classList.add("visible");
+    };
+    img.onerror = function () {
+        preview.classList.remove("visible");
+    };
+    img.src = url;
+    nameEl.innerText = normalized.substring(normalized.lastIndexOf("/") + 1);
+}
 
 /** UTILITIES */
 
