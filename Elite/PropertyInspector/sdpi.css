@@ -1625,6 +1625,26 @@ textarea,
 input[type="color"] {
   border-radius: 6px;
   border: 1px solid var(--sdpi-bordercolor);
+  box-sizing: border-box;
+}
+
+/* The stock ::-webkit-color-swatch rule only sets a min-width on the swatch,
+   leaving its actual box and the wrapper's padding to the browser's own
+   (not reliably symmetric) defaults - which is why the swatch wasn't
+   centered in its control. Take full control of both so the color fills the
+   control edge to edge. */
+::-webkit-color-swatch-wrapper {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+::-webkit-color-swatch {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 5px;
 }
 
 label.sdpi-file-label,
