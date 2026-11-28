@@ -49,7 +49,8 @@ namespace Elite.Buttons
         {
             if (string.IsNullOrWhiteSpace(atmosphere)) return "NONE";
 
-            // Capture "hot " / "thin " as a prefix line instead of discarding them
+            // Capture "hot " / "thin " / "thick " as their own prefix lines instead of
+            // discarding them or cramming them in with the body text.
             var cleaned = atmosphere.Trim();
             var prefixWords = new List<string>();
 
@@ -67,6 +68,12 @@ namespace Elite.Buttons
                 {
                     prefixWords.Add("THIN");
                     cleaned = cleaned.Substring(5).Trim();
+                    strippedOne = true;
+                }
+                else if (cleaned.StartsWith("thick ", StringComparison.OrdinalIgnoreCase))
+                {
+                    prefixWords.Add("THICK");
+                    cleaned = cleaned.Substring(6).Trim();
                     strippedOne = true;
                 }
             }
@@ -93,11 +100,13 @@ namespace Elite.Buttons
 
             if (prefixWords.Count == 0) return body;
 
-            // Combine prefix + body lines, then merge from the front until we're at 3 lines max
-            var allLines = new List<string> { string.Join(" ", prefixWords) };
+            // Each prefix word (HOT, THIN, THICK) gets its own line rather than being crammed
+            // together, then merge from the front until we're at 4 lines max - the button has
+            // room for a fourth line and shouldn't leave it unused.
+            var allLines = new List<string>(prefixWords);
             allLines.AddRange(body.Split('\n'));
 
-            while (allLines.Count > 3)
+            while (allLines.Count > 4)
             {
                 allLines[1] = allLines[0] + " " + allLines[1];
                 allLines.RemoveAt(0);
