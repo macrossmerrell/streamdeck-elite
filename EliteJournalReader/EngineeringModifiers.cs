@@ -47,7 +47,7 @@ namespace EliteJournalReader
             mod.LessIsGood = obj.Value<bool>(nameof(mod.LessIsGood));
 
             var valueToken = obj[nameof(mod.Value)];
-            if (valueToken?.Type == JTokenType.Float)
+            if (valueToken?.Type == JTokenType.Float || valueToken?.Type == JTokenType.Integer)
             {
                 mod.Value = valueToken.Value<double>();
             }
@@ -62,7 +62,7 @@ namespace EliteJournalReader
             }
 
             var origToken = obj[nameof(mod.OriginalValue)];
-            if (origToken?.Type == JTokenType.Float)
+            if (origToken?.Type == JTokenType.Float || origToken?.Type == JTokenType.Integer)
             {
                 mod.OriginalValue = origToken.Value<double>();
             }
