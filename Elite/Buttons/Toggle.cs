@@ -93,6 +93,7 @@ namespace Elite.Buttons
                     Function = string.Empty,
                     PrimaryImageFilename = string.Empty,
                     SecondaryImageFilename = string.Empty,
+                    SrvHighBeamImageFilename = string.Empty,
                     ClickSoundFilename = string.Empty
                 };
 
@@ -110,6 +111,12 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "secondaryImage")]
             public string SecondaryImageFilename { get; set; }
 
+            // Only used for the "Lights" (ShipSpotLightToggle) function, and only ever shown
+            // while in an SRV - ships/fighters just have the regular On/Off pair above.
+            [FilenameProperty]
+            [JsonProperty(PropertyName = "srvHighBeamImage")]
+            public string SrvHighBeamImageFilename { get; set; }
+
             [FilenameProperty]
             [JsonProperty(PropertyName = "clickSound")]
             public string ClickSoundFilename { get; set; }
@@ -119,6 +126,7 @@ namespace Elite.Buttons
         PluginSettings settings;
         private string _primaryFile;
         private string _secondaryFile;
+        private string _srvHighBeamFile;
         private CachedSound _clickSound = null;
 
         private async Task HandleDisplay()
@@ -203,12 +211,21 @@ namespace Elite.Buttons
 
             if (isPrimary)
             {
-                if (!string.IsNullOrWhiteSpace(_primaryFile))
+                // SRV headlights cycle Off / On / High Beam (one keybind, the game itself advances
+                // the state); ship and fighter headlights stay a plain On/Off pair. Falls back to
+                // the regular "on" image when no High Beam image is configured, so this is a no-op
+                // for every other toggle and for anyone who hasn't set one.
+                if (settings.Function == "ShipSpotLightToggle" && EliteData.StatusData.SrvHighBeam && !string.IsNullOrWhiteSpace(_srvHighBeamFile))
+                {
+                    imgBase64 = _srvHighBeamFile;
+                    await Connection.SetImageAsync(imgBase64);
+                }
+                else if (!string.IsNullOrWhiteSpace(_primaryFile))
                 {
                     imgBase64 = _primaryFile;
                     await Connection.SetImageAsync(imgBase64);
                 }
-                
+
             }
             else
             {
@@ -451,6 +468,7 @@ namespace Elite.Buttons
 
             _primaryFile = Tools.FileToBase64(settings.PrimaryImageFilename, true);
             _secondaryFile = Tools.FileToBase64(settings.SecondaryImageFilename, true);
+            _srvHighBeamFile = Tools.FileToBase64(settings.SrvHighBeamImageFilename, true);
 
             Connection.SetSettingsAsync(JObject.FromObject(settings)).Wait();
         }
