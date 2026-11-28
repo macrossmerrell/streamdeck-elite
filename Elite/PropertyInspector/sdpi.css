@@ -1539,7 +1539,7 @@ label.sdpi-file-label {
   /* Generous gap from the PREVIOUS row, deliberately much larger than the
      label-to-its-own-field gap below, so each label reads as glued to the
      field under it rather than floating evenly between two fields. */
-  margin-top: 18px;
+  margin-top: 24px;
 }
 
 .sdpi-item:first-child {
@@ -1553,7 +1553,8 @@ label.sdpi-file-label {
   width: auto;
   text-align: left;
   padding-right: 0;
-  margin-bottom: 5px;
+  margin-bottom: 2px;
+  line-height: 1.1;
   /* A distinct "caption" treatment so a field's own label stands out from
      the value below it, instead of reading as plain body text. */
   text-transform: uppercase;
@@ -1704,7 +1705,7 @@ textarea.sdpi-item-value,
 }
 
 .sdpi-item[type="group"] .sdpi-item {
-  margin-top: 16px;
+  margin-top: 22px;
 }
 
 .sdpi-item[type="group"] .sdpi-item:first-child {
