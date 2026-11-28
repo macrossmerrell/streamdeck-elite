@@ -198,7 +198,75 @@ if (!isQT) {
     });
 }
 
-document.addEventListener('DOMContentLoaded', normalizeGroupCards);
+document.addEventListener('DOMContentLoaded', function () {
+    promoteCommentSections();
+    normalizeGroupCards();
+});
+
+/** COMMENT-SECTION PROMOTION (Elite) */
+/* Several Property Inspector pages (RouteAdv, On Foot Exploration, ...) mark
+   their sections with a plain HTML comment - <!-- ===== Oxygen ===== --> -
+   followed by that section's fields and a closing <hr>, with no heading
+   element at all, so there is nothing for the card CSS to box. This promotes
+   each such comment into a real [type="group"] heading (title taken from the
+   comment text) and moves that section's fields into it, the same shape
+   normalizeGroupCards() already produces for pages that do have a heading.
+   Content before the first marker, and after the last section's closing
+   <hr>, is left where it is - it isn't part of any section. */
+function promoteCommentSections() {
+    var wrappers = document.querySelectorAll(".sdpi-wrapper");
+
+    Array.prototype.forEach.call(wrappers, function (wrapper) {
+        var walker = document.createTreeWalker(wrapper, NodeFilter.SHOW_COMMENT, null);
+        var markers = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            var m = /^\s*=+\s*(.+?)\s*=+\s*$/.exec(node.nodeValue);
+            if (m) markers.push({ comment: node, title: m[1] });
+        }
+
+        markers.forEach(function (marker) {
+            var comment = marker.comment;
+            var parent = comment.parentNode;
+
+            var group = document.createElement("div");
+            group.setAttribute("type", "group");
+            group.className = "sdpi-item";
+
+            var label = document.createElement("div");
+            label.className = "sdpi-item-label";
+            label.textContent = marker.title;
+            group.appendChild(label);
+
+            var inner = document.createElement("div");
+            inner.className = "sdpi-item-group";
+            group.appendChild(inner);
+
+            parent.insertBefore(group, comment);
+
+            var sibling = comment.nextSibling;
+            while (sibling) {
+                var next = sibling.nextSibling;
+
+                if (sibling.nodeType === Node.ELEMENT_NODE && sibling.tagName === "HR") {
+                    sibling.remove(); // the card border now provides this separation
+                    break; // this section's closing boundary
+                }
+                if (sibling.nodeType === Node.COMMENT_NODE) break; // next marker with no <hr> - stop rather than guess
+                if (sibling.nodeType === Node.ELEMENT_NODE && sibling.classList.contains("sdpi-item")) {
+                    inner.appendChild(sibling);
+                }
+                else if (sibling.nodeType === Node.TEXT_NODE && !sibling.textContent.trim()) {
+                    sibling.remove(); // tidy stray whitespace left behind
+                }
+
+                sibling = next;
+            }
+
+            comment.remove();
+        });
+    });
+}
 
 /** GROUP CARD NORMALIZATION (Elite) */
 /* Some Property Inspector pages (e.g. OdysseyShipStatus.html) only wrap the
