@@ -133,7 +133,11 @@ namespace Elite
 
             try
             {
-                stream = file.Open(FileMode.Open, FileAccess.Read, FileShare.None);
+                // FileShare.None here would hold an exclusive lock on this file for the duration of
+                // the check, causing sharing violations in any other tool reading the same file at
+                // that moment. Elite itself always writes with full sharing, so ReadWrite still
+                // detects a genuinely locked/unavailable file without blocking others.
+                stream = file.Open(FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             }
             catch (IOException e)
             {
