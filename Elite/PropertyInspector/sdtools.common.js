@@ -201,7 +201,50 @@ if (!isQT) {
 document.addEventListener('DOMContentLoaded', function () {
     promoteCommentSections();
     normalizeGroupCards();
+    colorizeGroupCards();
 });
+
+/** GROUP CARD COLOR-CODING (Elite) */
+/* Gives every section card its own accent color and a monogram badge, derived
+   from the card's own heading text so there is nothing to maintain per button
+   or per state - the same heading always lands on the same color. The CSS
+   (.sdpi-item[type="group"] and its ::before) reads these as custom
+   properties / a data attribute set here. */
+
+var ELITE_CARD_PALETTE = ["#4DA8FF", "#35D0A0", "#FF8A3D", "#B98CFF", "#FF6B9D", "#FFD166", "#5CE1E8", "#8BD17C"];
+
+function eliteHashString(text) {
+    var hash = 0;
+    for (var i = 0; i < text.length; i++) {
+        hash = (hash * 31 + text.charCodeAt(i)) | 0;
+    }
+    return Math.abs(hash);
+}
+
+function eliteHexToRgba(hex, alpha) {
+    var r = parseInt(hex.substring(1, 3), 16);
+    var g = parseInt(hex.substring(3, 5), 16);
+    var b = parseInt(hex.substring(5, 7), 16);
+    return "rgba(" + r + ", " + g + ", " + b + ", " + alpha + ")";
+}
+
+function colorizeGroupCards() {
+    var groups = document.querySelectorAll('.sdpi-item[type="group"]');
+
+    Array.prototype.forEach.call(groups, function (group) {
+        var label = group.querySelector(".sdpi-item-label");
+        if (!label) return;
+
+        var title = label.textContent.trim();
+        if (!title) return;
+
+        var color = ELITE_CARD_PALETTE[eliteHashString(title) % ELITE_CARD_PALETTE.length];
+
+        group.style.setProperty("--card-accent", color);
+        group.style.setProperty("--card-tint", eliteHexToRgba(color, 0.07));
+        label.setAttribute("data-initial", title.charAt(0).toUpperCase());
+    });
+}
 
 /** COMMENT-SECTION PROMOTION (Elite) */
 /* Several Property Inspector pages (RouteAdv, On Foot Exploration, ...) mark

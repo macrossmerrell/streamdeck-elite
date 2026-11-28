@@ -1,3 +1,9 @@
+/* Elite: a friendlier, rounder typeface than the stock system font stack. @import
+   must precede every other rule in the file (enforced even though the override
+   that uses it, body { font-family: ... }, lives further down so it can win the
+   cascade against the stock html,body rule declared later in this same file). */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
 .linkspan {
     cursor: pointer;
     color: #7397d2;
@@ -1468,6 +1474,14 @@ input[type=range].vHorizon {
 }
 */
 
+/* ===================== Elite: friendlier typeface ===================== */
+/* Overrides the stock html,body rule declared earlier in this file; relies on
+   the @import at the top of this file for the Outfit font itself. */
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
 /* ===================== Elite: modernized controls ===================== */
 /* Rounds every button/select/file-picker that already uses the stock
    --sdpi-borderradius token (was a sharp 0px), and extends the same rounding
@@ -1518,15 +1532,20 @@ textarea.sdpi-item-value,
 /* Purely additive - only styles the existing [type="group"] wrapper + its nested
    .sdpi-item-group that several buttons (Alert, Odyssey Ship Status, On Foot
    Exploration, Route Adv) already use. No markup changes needed. Inspired by
-   https://github.com/macrossmerrell/streamdeck-elite/discussions/19 */
+   https://github.com/macrossmerrell/streamdeck-elite/discussions/19.
+
+   Each card's accent color/monogram (--card-accent, --card-tint, data-initial)
+   is set at runtime by colorizeGroupCards() in sdtools.common.js, derived from
+   the section's own title - no per-button mapping to maintain. The fallback
+   values below only show if that script hasn't run yet. */
 
 .sdpi-item[type="group"] {
   margin-top: 16px;
   margin-bottom: 16px;
-  padding: 10px 12px 12px 12px;
-  background-color: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--sdpi-bordercolor);
-  border-radius: 6px;
+  padding: 12px 14px 14px 14px;
+  background-color: var(--card-tint, rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
 }
 
 .sdpi-item[type="group"]:first-child {
@@ -1535,10 +1554,30 @@ textarea.sdpi-item-value,
 
 .sdpi-item[type="group"] > .sdpi-item-label,
 .sdpi-item[type="group"].sdpi-item-label {
-  font-size: 10pt;
-  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin-bottom: 10px;
   padding-left: 0px;
-  color: var(--sdpi-color);
+  color: var(--card-accent, var(--sdpi-color));
+}
+
+.sdpi-item[type="group"] > .sdpi-item-label::before,
+.sdpi-item[type="group"].sdpi-item-label::before {
+  content: attr(data-initial);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 9px;
+  border-radius: 999px;
+  background: var(--card-accent, var(--sdpi-background));
+  color: var(--sdpi-bgcolor);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .sdpi-item[type="group"] .sdpi-item {
