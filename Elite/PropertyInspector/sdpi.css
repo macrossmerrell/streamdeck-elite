@@ -1536,13 +1536,31 @@ label.sdpi-file-label {
   flex-direction: column;
   align-items: stretch;
   min-height: 0;
+  /* Generous gap from the PREVIOUS row, deliberately much larger than the
+     label-to-its-own-field gap below, so each label reads as glued to the
+     field under it rather than floating evenly between two fields. */
+  margin-top: 18px;
 }
 
-.sdpi-item-label {
+.sdpi-item:first-child {
+  margin-top: 1px;
+}
+
+/* Direct child only - a checkbox/radio OPTION's own descriptive text (e.g.
+   "Don't switch to combat mode") reuses this same sdpi-item-label class one
+   level deeper, inside .sdpi-item-value, and must stay normal body text. */
+.sdpi-item > .sdpi-item-label {
   width: auto;
   text-align: left;
   padding-right: 0;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+  /* A distinct "caption" treatment so a field's own label stands out from
+     the value below it, instead of reading as plain body text. */
+  text-transform: uppercase;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #8fa8c2;
 }
 
 .sdpi-item-value,
@@ -1557,8 +1575,9 @@ label.sdpi-file-label {
   box-sizing: border-box;
 }
 
-.sdpi-item > input[type="color"] {
-  margin-left: 0;
+.sdpi-item > input[type="color"],
+.sdpi-item-group > .sdpi-item > input[type="color"] {
+  margin: 0 !important;
 }
 
 .sdpi-item[type="checkbox"],
@@ -1685,7 +1704,7 @@ textarea.sdpi-item-value,
 }
 
 .sdpi-item[type="group"] .sdpi-item {
-  margin-top: 6px;
+  margin-top: 16px;
 }
 
 .sdpi-item[type="group"] .sdpi-item:first-child {
