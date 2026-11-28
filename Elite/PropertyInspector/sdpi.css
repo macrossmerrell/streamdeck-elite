@@ -1468,6 +1468,18 @@ input[type=range].vHorizon {
 }
 */
 
+/* ===================== Elite: taller text fields ===================== */
+/* The stock ".sdpi-item > *:not(.sdpi-item-label)..." rule clamps every direct
+   child - textareas included - to a single 26px line regardless of its "rows"
+   attribute. Override that floor so text fields show at least ~3 lines. */
+
+.sdpi-item > textarea,
+textarea.sdpi-item-value,
+.sdpi-item-value > textarea {
+  min-height: 4.6em !important;
+  height: auto !important;
+}
+
 /* ===================== Elite: grouped section "cards" ===================== */
 /* Purely additive - only styles the existing [type="group"] wrapper + its nested
    .sdpi-item-group that several buttons (Alert, Odyssey Ship Status, On Foot
