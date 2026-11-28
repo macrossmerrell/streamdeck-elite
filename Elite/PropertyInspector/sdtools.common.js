@@ -198,6 +198,56 @@ if (!isQT) {
     });
 }
 
+document.addEventListener('DOMContentLoaded', normalizeGroupCards);
+
+/** GROUP CARD NORMALIZATION (Elite) */
+/* Some Property Inspector pages (e.g. OdysseyShipStatus.html) only wrap the
+   heading label itself in the [type="group"] div, with that section's actual
+   fields following as separate, un-nested siblings - so the card CSS in
+   sdpi.css only boxes the heading, leaving the fields flat below it. Others
+   (e.g. Alert.html) already nest those fields in their own .sdpi-item-group
+   inside the heading div, which the card CSS boxes correctly as one piece.
+   This normalizes the first pattern into the second at runtime, so every
+   section renders as a single card regardless of which pattern its HTML
+   uses, without editing any individual Property Inspector page. */
+function normalizeGroupCards() {
+    var groups = document.querySelectorAll('.sdpi-item[type="group"]');
+
+    Array.prototype.forEach.call(groups, function (group) {
+        // Already has its own nested .sdpi-item-group (not a file-picker's
+        // ".sdpi-item-group.file") - this section is already one piece.
+        var alreadyNested = Array.prototype.some.call(group.children, function (child) {
+            return child.classList.contains("sdpi-item-group") && !child.classList.contains("file");
+        });
+        if (alreadyNested) return;
+
+        var wrapper = document.createElement("div");
+        wrapper.className = "sdpi-item-group";
+
+        var node = group.nextElementSibling;
+        while (node) {
+            var isBoundary = node.tagName === "HR" ||
+                (node.classList.contains("sdpi-item") && node.getAttribute("type") === "group");
+            if (isBoundary) break;
+
+            if (!node.classList.contains("sdpi-item")) break; // unexpected content - stop rather than guess
+
+            var next = node.nextElementSibling;
+            wrapper.appendChild(node); // moves node out of its current position
+            node = next;
+        }
+
+        if (wrapper.children.length === 0) return;
+
+        group.appendChild(wrapper);
+
+        // The card's own border now provides the separation a following <hr> was for.
+        if (group.nextElementSibling && group.nextElementSibling.tagName === "HR") {
+            group.nextElementSibling.remove();
+        }
+    });
+}
+
 window.addEventListener('beforeunload', function (e) {
     e.preventDefault();
 
