@@ -13,6 +13,18 @@ This release upgrades the plugin's underlying `EliteJournalReader` library (the 
 Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases
 
 ---
+## New & Updated Features (v4.1.5)
+
+### 🆕 New: SRV High Beam support for the Toggle Button's Lights function
+The Toggle Button's **Lights** function now recognizes the SRV's third headlight state. An optional **SRV High Beam Image** can be set alongside the existing On/Off images — it's shown only while in the SRV with high beam active, and everything else (ships, fighters, every other Toggle function) behaves exactly as before.
+
+### 🎨 Updated: Property Inspector visual redesign
+Every button's settings panel has been reworked into a cleaner, card-based layout: related fields grouped into labeled, color-coded cards (with sub-cards for closely related fields), labels stacked above their fields, larger image previews, and rounded, more modern controls. This is a visual change only — no settings or behavior are affected.
+
+### 🛠️ Fixed: Advanced Route's Jump Range could be understated on engineered FSDs
+A JSON-parsing bug treated a whole-number engineering modifier value (e.g. an engineered FSD's `FSDOptimalMass` landing on an exact integer) as unset, so the plugin fell back to the FSD's unengineered base stats. Jump Range now correctly reflects engineering on the Frame Shift Drive. Verified against the game's own `MaxJumpRange` figure to 5 decimal places.
+
+---
 ## New & Updated Features (v4.1.3)
 
 ### ✏️ Updated: Static Button — Image, Text, Color & Position
