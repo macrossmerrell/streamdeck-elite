@@ -8,8 +8,6 @@ A Stream Deck plugin for Elite Dangerous. This is a custom fork of [mhwlng's ori
 
 Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases · Version history: [CHANGELOG.md](CHANGELOG.md)
 
-> **Forking this project?** The v4.0.0 entry in [CHANGELOG.md](CHANGELOG.md#new--updated-features-v400) covers an `EliteJournalReader` API upgrade that may affect custom buttons.
-
 ## Table of Contents
 
 - [Buttons](#buttons)
