@@ -2,7 +2,7 @@
 
 ![Elgato Stream Deck and Flight Instrument Panel](https://i.imgur.com/bE2ODlF.jpg)
 
-A Stream Deck plugin for Elite Dangerous. This is a custom fork of [mhwlng's original project](https://github.com/mhwlng/streamdeck-elite) and [DrFr33ze's .NET 10 conversion](https://github.com/DrFr33ze/streamdeck-elite) and CMDR Galyock for his Automatic Profile Switching instructions. I'm an explorer at heart and have added new buttons and features that reflect how I play Elite Dangerous — full credit to all three for the foundation this is built on.
+A Stream Deck plugin for Elite Dangerous. This is a custom fork of [mhwlng's original project](https://github.com/mhwlng/streamdeck-elite) and [DrFr33ze's .NET 10 conversion](https://github.com/DrFr33ze/streamdeck-elite), with Automatic Profile Switching instructions from CMDR Galyock. I'm an explorer at heart, and I've added new buttons and features that reflect how I play Elite Dangerous — full credit to all three for the foundation this is built on.
 
 **Ensure .NET 10 Desktop Runtime is installed** for proper operation: https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 
