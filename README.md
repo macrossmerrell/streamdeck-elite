@@ -291,16 +291,6 @@ The plugin supports automatic Stream Deck profile switching based on game state.
 
 ### Follow the detailed instructions from CMDR Galyock: [Automatic Profile Switching Setup](https://github.com/macrossmerrell/streamdeck-elite/blob/master/Automatic%20Profile%20Switching%20Instructions.md).
 
-Ignore These Older Instructions:
-~~Create profiles in the Stream Deck software with these exact names:
-`Elite Main` — default ship profile
-`Elite OnFoot` — switches when on foot in Odyssey
-`Elite InSRV` — switches when SRV is deployed
-`Elite InFighter` — switches when in a fighter
-Export each profile from Stream Deck software as a `.streamDeckProfile` file
-Place the exported files in the `Profiles` folder inside the plugin directory
-Reinstall the plugin — Stream Deck will prompt to import the profiles~~
-
 > **Note:** Profile files are device-specific and tied to your hardware UUID. They cannot be shared universally, which is why this folder ships empty. This is an advanced setup for users who want it.
 
 More information on the [original wiki](https://github.com/mhwlng/streamdeck-elite/wiki/Automatic-Profile-Switching).
