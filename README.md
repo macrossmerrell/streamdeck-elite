@@ -25,9 +25,10 @@ Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases · V
 
 ![Explorer Button Additions](https://github.com/macrossmerrell/streamdeck-elite/blob/d25031eb1ae25039aa0389b0475f9ae3cb868295/Elite/Images/Examples/explorerbuttons.png)
 
-### Navigation & Exploration
+---
+## 🧭 Navigation & Exploration
 
-#### Advanced Route
+### Advanced Route
 A cycling route information button designed for long-distance exploration. Displays one stat at a time and advances through your enabled options on button press or automatically on a timer.
 
 ![Advanced Routing Button Example](https://github.com/macrossmerrell/streamdeck-elite/blob/b8ddf42be943f6240e54219dfcef30688d53d651/Elite/Images/Examples/AdvancedRouteButton.png)
@@ -63,7 +64,7 @@ A cycling route information button designed for long-distance exploration. Displ
 
 > **Note:** Jump Range is calculated from your ship's actual FSD and updates in near real-time as you burn fuel or change cargo. If your FSD isn't recognised it falls back to an estimate scaled from the game's own base jump range.
 
-#### On Foot Exploration
+### On Foot Exploration
 A cycling on-foot status button for surface exploration. Only active while on foot on a planet surface — automatically shows an "Inactive" image the rest of the time (in your ship, in a station, etc.).
 
 ![On Foot Button Example](https://github.com/macrossmerrell/streamdeck-elite/blob/b8ddf42be943f6240e54219dfcef30688d53d651/Elite/Images/Examples/Onfootbutton.png)
@@ -107,7 +108,7 @@ A cycling on-foot status button for surface exploration. Only active while on fo
 - Inactive Image — shown whenever you're not on foot on a planet surface
 - Click sound
 
-#### Exobiology
+### Exobiology
 Assists with biological scanning in Elite Dangerous Odyssey by tracking your progress through the three-scan sequence required to fully record each organism.
 
 ![Exobiology Example](https://github.com/macrossmerrell/streamdeck-elite/blob/d25031eb1ae25039aa0389b0475f9ae3cb868295/Elite/Images/Examples/Bioscan.png)
@@ -131,7 +132,7 @@ The button stays active across all game states — on foot, in your ship, in an 
 **Customization:**
 Each zone has fully configurable background images, text colors, text positions, and pip appearance, giving you complete freedom to design the button around your own artwork and layout preferences.
 
-#### Nav Target Info
+### Nav Target Info
 After completing a System Scan, the button displays information on a currently selected planet — including additional notifications on landable planets that have scannable biological or geological features, along with notifying if terraformable.
 
 - Supports Active (targeted) and Inactive (no target) background images
@@ -139,7 +140,7 @@ After completing a System Scan, the button displays information on a currently s
 - Supports button text placement with 11 selectable positions
 - Provides option for bold text
 
-#### Lat / Long
+### Lat / Long
 Displays current planetary Latitude and Longitude in Ship, SRV, Fighter, and on foot — updates when Elite outputs new coordinates.
 
 ![Latitude & Longitude](https://github.com/macrossmerrell/streamdeck-elite/blob/d25031eb1ae25039aa0389b0475f9ae3cb868295/Elite/Images/Examples/latlong.png)
@@ -149,7 +150,7 @@ Displays current planetary Latitude and Longitude in Ship, SRV, Fighter, and on 
 - Support button text placement with 11 selectable positions
 - Provides option for bold text
 
-#### Heading / Altitude
+### Heading / Altitude
 Displays your current heading (top) and altitude (bottom) while flying near a planetary body. Heading is shown in degrees (e.g. 270°), matching the compass reading in the ED HUD. Altitude auto-scales based on height: below 3,000m it displays in meters (e.g. 1250m), at or above 3,000m it displays in kilometers (e.g. 12.4km). The button only activates when the game reports a valid planetary position, so it stays blank in deep space or while docked.
 
 ![Heading and Altitude Example](https://github.com/macrossmerrell/streamdeck-elite/blob/59a524d1a1d7b0db09d36c955ec8f0ab7fa6cacd/Elite/Images/Examples/altandhead.png)
@@ -161,7 +162,7 @@ Displays your current heading (top) and altitude (bottom) while flying near a pl
 - Altitude Color / Position — text color and vertical position of the altitude display
 - Bold — toggle bold text on or off
 
-#### Planet Info
+### Planet Info
 Displays atmosphere type and surface temperature for the current planet. Activates as soon as a planet is targeted, not only once in orbit or on the surface.
 
 ![Full Atmosphere Text Example](https://github.com/macrossmerrell/streamdeck-elite/blob/b8ddf42be943f6240e54219dfcef30688d53d651/Elite/Images/Examples/planetinfo.png)
@@ -173,7 +174,7 @@ Displays atmosphere type and surface temperature for the current planet. Activat
 
 **Supported atmosphere types:** Silicate Vapour, Oxygen, Ammonia, Nitrogen, Methane, Argon, Water, Sulphur Dioxide, Neon, Carbon Dioxide, Helium, Metallic Vapour, Water Rich, Methane Rich, Ammonia Rich, Ammonia and Oxygen, Suitable for Water-Based Life, and more
 
-#### Gravity
+### Gravity
 Displays real-time planetary gravity based on your current altitude using the inverse square law:
 
 `g(alt) = surfaceG × (planetRadius / (planetRadius + altitude))²`
@@ -187,7 +188,7 @@ Displays real-time planetary gravity based on your current altitude using the in
 - Offers a High Gravity Warning state, configurable to your ship's capabilities (defaults to 1.0G), with its own custom button image for a visually distinct warning
 - Targeted Planet Gravity and High Gravity Warning states have independent text color settings to work with custom images / backgrounds
 
-#### Galaxy Search
+### Galaxy Search
 Opens a web browser to an external database page for your current location. Automatically detects context — docked at a station, approaching a body, or just flying through a system — and opens the most relevant page.
 
 **Priority logic:**
@@ -208,9 +209,10 @@ Opens a web browser to an external database page for your current location. Auto
 
 > **Tip:** Place multiple Galaxy Search buttons side by side, each set to a different service, for one-press access to all three databases.
 
-### Ship State
+---
+## 🚀 Ship State
 
-#### Odyssey Ship Status
+### Odyssey Ship Status
 A fully customizable ship/flight state display: every state gets its own optional image plus independent top and bottom text, each with its own color and vertical position. Leave the text fields blank on any state to use it as a pure image button. Replaces the deprecated original Ship Status Button.
 
 ![Ship Status](https://github.com/macrossmerrell/streamdeck-elite/blob/d25031eb1ae25039aa0389b0475f9ae3cb868295/Elite/Images/Examples/shipstatusstates.png)
@@ -226,7 +228,7 @@ A fully customizable ship/flight state display: every state gets its own optiona
 **Additional settings:**
 - Not Active Image — a global fallback image shown whenever the current state doesn't have its own image configured, so the button never falls back to a blank/generic Stream Deck key
 
-#### Alert
+### Alert
 A single button that monitors multiple danger conditions simultaneously and cycles through active alerts every 2 seconds. Press the button to manually dismiss all active alerts.
 
 **Monitored alerts (in priority order):**
@@ -246,15 +248,16 @@ A single button that monitors multiple danger conditions simultaneously and cycl
 
 Each alert has its own configurable image, text, text color, text position, bold setting, and timeout duration. Image must be set for alerts to work. When no alerts are active, the button shows a configurable default state (image + text).
 
-### Controls
+---
+## 🎛️ Controls
 
-#### Toggle
+### Toggle
 Reflects the on/off (or, for Lights, three-state) status of a game toggle function, driven by the game's own key binding. See [docs/legacy.md](docs/legacy.md) for the full list of supported toggle functions.
 
 - **Lights** now recognizes the SRV's third headlight state (On / High Beam / Off). An optional **SRV High Beam Image** is shown only while in the SRV with high beam active; ships, fighters, and every other Toggle function are unaffected.
 - **Genetic Sampler** shows button state change when the sampler is deployed or stowed.
 
-#### Static / Repeating Static
+### Static / Repeating Static
 General-purpose hotkey buttons that fire a game key binding, with no state feedback. See [docs/legacy.md](docs/legacy.md) for the difference between Static (fire-and-forget), Repeating Static (held-key), and how multi-action buttons use them.
 
 - **Image** — an optional background image, shown behind any text
@@ -262,17 +265,17 @@ General-purpose hotkey buttons that fire a game key binding, with no state feedb
 - Text draws on a plain black background when no image is set, instead of disappearing
 - Optional click sound
 
-#### Route
+### Route
 Shows Remaining Jumps In Route for a simple, single-stat FSD route readout (for the multi-stat cycling version, see [Advanced Route](#advanced-route)).
 
 - Larger auto-scaling font
 - Bold text option
 - Vertical position adjustment to better fit custom button graphics
 
-#### Power Pips
+### Power Pips
 Controls the power distributor: Reset, System, Engines, Weapons. A long press on a button sets the power distributor to 4 pips.
 
-#### Dial / Firegroup Dial
+### Dial / Firegroup Dial
 For the 4 dials on the Stream Deck+ model. See [docs/legacy.md](docs/legacy.md) for the full rotate/press/touch binding behaviour and the Firegroup Dial's firegroup-selection variant.
 
 ---
