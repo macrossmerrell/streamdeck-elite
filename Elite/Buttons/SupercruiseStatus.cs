@@ -29,8 +29,10 @@ namespace Elite.Buttons
             Landed = 1,
             MassLocked = 2,
             Cooldown = 3,
-            Charging = 4,
-            Ready = 5
+            Activation = 4,
+            Charging = 5,
+            Active = 6,
+            Ready = 7
         }
 
         protected class PluginSettings
@@ -94,7 +96,25 @@ namespace Elite.Buttons
                     LandedBottomText = string.Empty,
                     LandedBottomTextColor = "#ffffff",
                     LandedBottomTextVerticalPosition = "190",
-                    LandedBold = "true"
+                    LandedBold = "true",
+
+                    ActiveImageFilename = string.Empty,
+                    ActiveTopText = string.Empty,
+                    ActiveTopTextColor = "#ffffff",
+                    ActiveTopTextVerticalPosition = "5",
+                    ActiveBottomText = string.Empty,
+                    ActiveBottomTextColor = "#ffffff",
+                    ActiveBottomTextVerticalPosition = "190",
+                    ActiveBold = "true",
+
+                    ActivationImageFilename = string.Empty,
+                    ActivationTopText = string.Empty,
+                    ActivationTopTextColor = "#ffffff",
+                    ActivationTopTextVerticalPosition = "5",
+                    ActivationBottomText = string.Empty,
+                    ActivationBottomTextColor = "#ffffff",
+                    ActivationBottomTextVerticalPosition = "190",
+                    ActivationBold = "true"
                 };
             }
 
@@ -160,6 +180,28 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "landedBottomTextColor")] public string LandedBottomTextColor { get; set; }
             [JsonProperty(PropertyName = "landedBottomTextVerticalPosition")] public string LandedBottomTextVerticalPosition { get; set; }
             [JsonProperty(PropertyName = "landedBold")] public string LandedBold { get; set; }
+
+            // Active - the player is actually in Supercruise right now (StatusData.Supercruise)
+            [FilenameProperty][JsonProperty(PropertyName = "activeImage")] public string ActiveImageFilename { get; set; }
+            [JsonProperty(PropertyName = "activeTopText")] public string ActiveTopText { get; set; }
+            [JsonProperty(PropertyName = "activeTopTextColor")] public string ActiveTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "activeTopTextVerticalPosition")] public string ActiveTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "activeBottomText")] public string ActiveBottomText { get; set; }
+            [JsonProperty(PropertyName = "activeBottomTextColor")] public string ActiveBottomTextColor { get; set; }
+            [JsonProperty(PropertyName = "activeBottomTextVerticalPosition")] public string ActiveBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "activeBold")] public string ActiveBold { get; set; }
+
+            // Activation - the 3, 2, 1... countdown as the FSD actually drops the ship into
+            // Supercruise, between Charging finishing and Active starting (StatusData.FsdJump,
+            // the same flag Hyperspace's jump uses, disambiguated by the StartJump journal event)
+            [FilenameProperty][JsonProperty(PropertyName = "activationImage")] public string ActivationImageFilename { get; set; }
+            [JsonProperty(PropertyName = "activationTopText")] public string ActivationTopText { get; set; }
+            [JsonProperty(PropertyName = "activationTopTextColor")] public string ActivationTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "activationTopTextVerticalPosition")] public string ActivationTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "activationBottomText")] public string ActivationBottomText { get; set; }
+            [JsonProperty(PropertyName = "activationBottomTextColor")] public string ActivationBottomTextColor { get; set; }
+            [JsonProperty(PropertyName = "activationBottomTextVerticalPosition")] public string ActivationBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "activationBold")] public string ActivationBold { get; set; }
         }
 
         private PluginSettings settings;
@@ -175,7 +217,11 @@ namespace Elite.Buttons
 
         private readonly System.Collections.Generic.Dictionary<State, StateAssets> _assets = new System.Collections.Generic.Dictionary<State, StateAssets>();
 
-        private static State DetermineState()
+        // Tracks which kind of jump is in progress, from the StartJump journal event - FsdJump
+        // alone doesn't say which, since it's the same flag Hyperspace's jump uses.
+        private bool _isHyperspaceJump = false;
+
+        private State DetermineState()
         {
             var s = EliteData.StatusData;
 
@@ -183,7 +229,9 @@ namespace Elite.Buttons
             if (s.Landed) return State.Landed;
             if (s.FsdMassLocked) return State.MassLocked;
             if (s.FsdCooldown) return State.Cooldown;
-            if (s.FsdCharging) return State.Charging;
+            if (s.FsdJump && !_isHyperspaceJump) return State.Activation;
+            if (s.FsdCharging && !s.Fsdhyperdrivecharging) return State.Charging;
+            if (s.Supercruise) return State.Active;
 
             return State.Ready;
         }
@@ -210,6 +258,10 @@ namespace Elite.Buttons
                     return (asset?.File, asset?.IsGif ?? false, settings.DockedTopText, ParseColor(settings.DockedTopTextColor), ParsePos(settings.DockedTopTextVerticalPosition, 5), settings.DockedBottomText, ParseColor(settings.DockedBottomTextColor), ParsePos(settings.DockedBottomTextVerticalPosition, 190), settings.DockedBold == "true");
                 case State.Landed:
                     return (asset?.File, asset?.IsGif ?? false, settings.LandedTopText, ParseColor(settings.LandedTopTextColor), ParsePos(settings.LandedTopTextVerticalPosition, 5), settings.LandedBottomText, ParseColor(settings.LandedBottomTextColor), ParsePos(settings.LandedBottomTextVerticalPosition, 190), settings.LandedBold == "true");
+                case State.Active:
+                    return (asset?.File, asset?.IsGif ?? false, settings.ActiveTopText, ParseColor(settings.ActiveTopTextColor), ParsePos(settings.ActiveTopTextVerticalPosition, 5), settings.ActiveBottomText, ParseColor(settings.ActiveBottomTextColor), ParsePos(settings.ActiveBottomTextVerticalPosition, 190), settings.ActiveBold == "true");
+                case State.Activation:
+                    return (asset?.File, asset?.IsGif ?? false, settings.ActivationTopText, ParseColor(settings.ActivationTopTextColor), ParsePos(settings.ActivationTopTextVerticalPosition, 5), settings.ActivationBottomText, ParseColor(settings.ActivationBottomTextColor), ParsePos(settings.ActivationBottomTextVerticalPosition, 190), settings.ActivationBold == "true");
                 default:
                     return (null, false, null, Color.White, 5, null, Color.White, 190, true);
             }
@@ -282,6 +334,9 @@ namespace Elite.Buttons
 
         public void HandleEliteEvents(object sender, MessageReceivedEventArgs args)
         {
+            if (args.EventType == "StartJump")
+                _isHyperspaceJump = args.JToken.Value<string>("JumpType") == "Hyperspace";
+
             AsyncHelper.RunCoalesced(this, HandleDisplay);
         }
 
@@ -389,6 +444,8 @@ namespace Elite.Buttons
             LoadImage(State.Cooldown, settings.CooldownImageFilename);
             LoadImage(State.Docked, settings.DockedImageFilename);
             LoadImage(State.Landed, settings.LandedImageFilename);
+            LoadImage(State.Active, settings.ActiveImageFilename);
+            LoadImage(State.Activation, settings.ActivationImageFilename);
 
             if (string.IsNullOrEmpty(settings.ReadyTopTextColor)) settings.ReadyTopTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.ReadyTopTextVerticalPosition)) settings.ReadyTopTextVerticalPosition = "5";
@@ -425,6 +482,18 @@ namespace Elite.Buttons
             if (string.IsNullOrEmpty(settings.LandedBottomTextColor)) settings.LandedBottomTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.LandedBottomTextVerticalPosition)) settings.LandedBottomTextVerticalPosition = "190";
             if (string.IsNullOrEmpty(settings.LandedBold)) settings.LandedBold = "true";
+
+            if (string.IsNullOrEmpty(settings.ActiveTopTextColor)) settings.ActiveTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.ActiveTopTextVerticalPosition)) settings.ActiveTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.ActiveBottomTextColor)) settings.ActiveBottomTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.ActiveBottomTextVerticalPosition)) settings.ActiveBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.ActiveBold)) settings.ActiveBold = "true";
+
+            if (string.IsNullOrEmpty(settings.ActivationTopTextColor)) settings.ActivationTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.ActivationTopTextVerticalPosition)) settings.ActivationTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.ActivationBottomTextColor)) settings.ActivationBottomTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.ActivationBottomTextVerticalPosition)) settings.ActivationBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.ActivationBold)) settings.ActivationBold = "true";
 
             Connection.SetSettingsAsync(JObject.FromObject(settings)).Wait();
         }

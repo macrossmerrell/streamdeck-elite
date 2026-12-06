@@ -8,6 +8,9 @@ All notable changes to this fork, newest first. For what the plugin's buttons cu
 ### 🆕 New: Supercruise Status and Hyperspace Status buttons
 Two new status + action buttons for the FSD, one per jump type — see [README: Supercruise Status](README.md#supercruise-status) and [README: Hyperspace Status](README.md#hyperspace-status). Each shows why that jump type can't be engaged right now (if anything), while still pressing its binding on every press regardless of state. Every state is independently optional, so a button with nothing configured for the current state stays inert.
 
+### 🆕 New: Activation / Jumping states for Supercruise Status and Hyperspace Status
+Both buttons now cover the moment the jump actually happens, not just whether one can start: Supercruise Status gets an **Activation** state for the 3, 2, 1... countdown as the FSD drops the ship into supercruise (the same telemetry Odyssey Ship Status already used for its own Supercruise Activation display), and Hyperspace Status gets a **Jumping** state for the jump itself. Both clear once the ship arrives, so the button doesn't keep showing "Charging" (or "Ready"/"No Fuel") through a jump that's already under way.
+
 ### 🗑️ Removed: the deprecated Ship Status Button
 Fully removed from the plugin (source, settings panel, and manifest entry). It had been superseded by Odyssey Ship Status since v4.0.0 — see [README: Odyssey Ship Status](README.md#odyssey-ship-status).
 

@@ -614,6 +614,78 @@
         </div>
     </div>
 
+    <hr>
+
+    <!-- Jumping -->
+    <div type="group" class="sdpi-item">
+        <div class="sdpi-item-label">Jumping</div>
+        <div class="sdpi-item-group">
+            <div class="sdpi-item" id="dvJumpingImage">
+                <div class="sdpi-item-label" onclick="clearFileName('jumpingImage');">Image</div>
+                <div class="sdpi-item-group file">
+                    <input class="sdpi-item-value sdProperty sdFile" type="file" id="jumpingImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                    <label class="sdpi-file-info" for="jumpingImage" id="jumpingImageFilename">No file...</label>
+                    <label class="sdpi-file-label" for="jumpingImage">Choose file...</label>
+                </div>
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Top Text</div>
+                <textarea class="sdpi-item-value sdProperty" id="jumpingTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+            </div>
+            <div type="color" class="sdpi-item">
+                <div class="sdpi-item-label">Top Text Color</div>
+                <input class="sdpi-item-value sdProperty" type="color" id="jumpingTopTextColor" oninput="setSettings()">
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Top Text Position</div>
+                <select class="sdpi-item-value select sdProperty" id="jumpingTopTextVerticalPosition" oninput="setSettings()">
+                    <option value="5" selected>Very Top</option>
+                    <option value="14">Top</option>
+                    <option value="34">Top-Middle</option>
+                    <option value="60">Upper Middle</option>
+                    <option value="80">Center</option>
+                    <option value="100">Lower Middle</option>
+                    <option value="128">Bottom</option>
+                    <option value="144">Lower Bottom</option>
+                    <option value="160">Very Bottom</option>
+                    <option value="175">Near Edge</option>
+                    <option value="190">Edge</option>
+                </select>
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Bottom Text</div>
+                <textarea class="sdpi-item-value sdProperty" id="jumpingBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+            </div>
+            <div type="color" class="sdpi-item">
+                <div class="sdpi-item-label">Bottom Text Color</div>
+                <input class="sdpi-item-value sdProperty" type="color" id="jumpingBottomTextColor" oninput="setSettings()">
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Bottom Text Position</div>
+                <select class="sdpi-item-value select sdProperty" id="jumpingBottomTextVerticalPosition" oninput="setSettings()">
+                    <option value="5">Very Top</option>
+                    <option value="14">Top</option>
+                    <option value="34">Top-Middle</option>
+                    <option value="60">Upper Middle</option>
+                    <option value="80">Center</option>
+                    <option value="100">Lower Middle</option>
+                    <option value="128">Bottom</option>
+                    <option value="144">Lower Bottom</option>
+                    <option value="160">Very Bottom</option>
+                    <option value="175">Near Edge</option>
+                    <option value="190" selected>Edge</option>
+                </select>
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Bold</div>
+                <select class="sdpi-item-value select sdProperty" id="jumpingBold" oninput="setSettings()">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
 </div>
 </body>
 </html>

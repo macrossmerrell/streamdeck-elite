@@ -35,7 +35,8 @@ namespace Elite.Buttons
             Charging = 4,
             NoTarget = 5,
             NoFuel = 6,
-            Ready = 7
+            Jumping = 7,
+            Ready = 8
         }
 
         protected class PluginSettings
@@ -117,7 +118,16 @@ namespace Elite.Buttons
                     NoFuelBottomText = string.Empty,
                     NoFuelBottomTextColor = "#ffffff",
                     NoFuelBottomTextVerticalPosition = "190",
-                    NoFuelBold = "true"
+                    NoFuelBold = "true",
+
+                    JumpingImageFilename = string.Empty,
+                    JumpingTopText = string.Empty,
+                    JumpingTopTextColor = "#ffffff",
+                    JumpingTopTextVerticalPosition = "5",
+                    JumpingBottomText = string.Empty,
+                    JumpingBottomTextColor = "#ffffff",
+                    JumpingBottomTextVerticalPosition = "190",
+                    JumpingBold = "true"
                 };
             }
 
@@ -205,6 +215,16 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "noFuelBottomTextColor")] public string NoFuelBottomTextColor { get; set; }
             [JsonProperty(PropertyName = "noFuelBottomTextVerticalPosition")] public string NoFuelBottomTextVerticalPosition { get; set; }
             [JsonProperty(PropertyName = "noFuelBold")] public string NoFuelBold { get; set; }
+
+            // Jumping - debug-only: an actual hyperspace jump is in progress (StatusData.FsdJump)
+            [FilenameProperty][JsonProperty(PropertyName = "jumpingImage")] public string JumpingImageFilename { get; set; }
+            [JsonProperty(PropertyName = "jumpingTopText")] public string JumpingTopText { get; set; }
+            [JsonProperty(PropertyName = "jumpingTopTextColor")] public string JumpingTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "jumpingTopTextVerticalPosition")] public string JumpingTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "jumpingBottomText")] public string JumpingBottomText { get; set; }
+            [JsonProperty(PropertyName = "jumpingBottomTextColor")] public string JumpingBottomTextColor { get; set; }
+            [JsonProperty(PropertyName = "jumpingBottomTextVerticalPosition")] public string JumpingBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "jumpingBold")] public string JumpingBold { get; set; }
         }
 
         private PluginSettings settings;
@@ -220,7 +240,11 @@ namespace Elite.Buttons
 
         private readonly System.Collections.Generic.Dictionary<State, StateAssets> _assets = new System.Collections.Generic.Dictionary<State, StateAssets>();
 
-        private static State DetermineState()
+        // Tracks which kind of jump is in progress, from the StartJump journal event - FsdJump
+        // alone doesn't say which, since it's the same flag Supercruise's entry jump uses.
+        private bool _isHyperspaceJump = false;
+
+        private State DetermineState()
         {
             var s = EliteData.StatusData;
 
@@ -228,6 +252,11 @@ namespace Elite.Buttons
             if (s.Landed) return State.Landed;
             if (s.FsdMassLocked) return State.MassLocked;
             if (s.FsdCooldown) return State.Cooldown;
+
+            // FsdJump checked ahead of the charging flag - Fsdhyperdrivecharging stays set for
+            // the whole jump, not just the charge-up, so checking it first would never let the
+            // button reach Jumping (matches Odyssey Ship Status's priority order).
+            if (s.FsdJump && _isHyperspaceJump) return State.Jumping;
             if (s.Fsdhyperdrivecharging) return State.Charging;
             if (EliteData.RemainingJumpsInRoute <= 0) return State.NoTarget;
 
@@ -266,6 +295,8 @@ namespace Elite.Buttons
                     return (asset?.File, asset?.IsGif ?? false, settings.NoTargetTopText, ParseColor(settings.NoTargetTopTextColor), ParsePos(settings.NoTargetTopTextVerticalPosition, 5), settings.NoTargetBottomText, ParseColor(settings.NoTargetBottomTextColor), ParsePos(settings.NoTargetBottomTextVerticalPosition, 190), settings.NoTargetBold == "true");
                 case State.NoFuel:
                     return (asset?.File, asset?.IsGif ?? false, settings.NoFuelTopText, ParseColor(settings.NoFuelTopTextColor), ParsePos(settings.NoFuelTopTextVerticalPosition, 5), settings.NoFuelBottomText, ParseColor(settings.NoFuelBottomTextColor), ParsePos(settings.NoFuelBottomTextVerticalPosition, 190), settings.NoFuelBold == "true");
+                case State.Jumping:
+                    return (asset?.File, asset?.IsGif ?? false, settings.JumpingTopText, ParseColor(settings.JumpingTopTextColor), ParsePos(settings.JumpingTopTextVerticalPosition, 5), settings.JumpingBottomText, ParseColor(settings.JumpingBottomTextColor), ParsePos(settings.JumpingBottomTextVerticalPosition, 190), settings.JumpingBold == "true");
                 default:
                     return (null, false, null, Color.White, 5, null, Color.White, 190, true);
             }
@@ -338,6 +369,9 @@ namespace Elite.Buttons
 
         public void HandleEliteEvents(object sender, MessageReceivedEventArgs args)
         {
+            if (args.EventType == "StartJump")
+                _isHyperspaceJump = args.JToken.Value<string>("JumpType") == "Hyperspace";
+
             AsyncHelper.RunCoalesced(this, HandleDisplay);
         }
 
@@ -447,6 +481,7 @@ namespace Elite.Buttons
             LoadImage(State.Landed, settings.LandedImageFilename);
             LoadImage(State.NoTarget, settings.NoTargetImageFilename);
             LoadImage(State.NoFuel, settings.NoFuelImageFilename);
+            LoadImage(State.Jumping, settings.JumpingImageFilename);
 
             if (string.IsNullOrEmpty(settings.ReadyTopTextColor)) settings.ReadyTopTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.ReadyTopTextVerticalPosition)) settings.ReadyTopTextVerticalPosition = "5";
@@ -495,6 +530,12 @@ namespace Elite.Buttons
             if (string.IsNullOrEmpty(settings.NoFuelBottomTextColor)) settings.NoFuelBottomTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.NoFuelBottomTextVerticalPosition)) settings.NoFuelBottomTextVerticalPosition = "190";
             if (string.IsNullOrEmpty(settings.NoFuelBold)) settings.NoFuelBold = "true";
+
+            if (string.IsNullOrEmpty(settings.JumpingTopTextColor)) settings.JumpingTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.JumpingTopTextVerticalPosition)) settings.JumpingTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.JumpingBottomTextColor)) settings.JumpingBottomTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.JumpingBottomTextVerticalPosition)) settings.JumpingBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.JumpingBold)) settings.JumpingBold = "true";
 
             Connection.SetSettingsAsync(JObject.FromObject(settings)).Wait();
         }
