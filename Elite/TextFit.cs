@@ -31,6 +31,8 @@ namespace Elite
 
             var maxLineHeight = width * 0.40f;
 
+            float startY = (float)(verticalPosition * (width / 256.0));
+
             using (var brush = new SolidBrush(color))
             using (var drawFmt = new StringFormat(StringFormat.GenericTypographic))
             {
@@ -39,10 +41,11 @@ namespace Elite
                     using (var font = new Font("Arial", size, fontStyle))
                     {
                         bool fits = true;
+                        float blockHeight = 0;
 
                         foreach (var line in lines)
                         {
-                            if (string.IsNullOrEmpty(line)) continue;
+                            if (string.IsNullOrEmpty(line)) { blockHeight += font.Height * 1.1f; continue; }
 
                             var bounds = Measure(graphics, line, font);
                             if (bounds.Width > width * 0.85f || bounds.Height > maxLineHeight)
@@ -50,11 +53,18 @@ namespace Elite
                                 fits = false;
                                 break;
                             }
+
+                            blockHeight += bounds.Height * 1.1f;
                         }
+
+                        // Multi-line text stacks downward from the configured position - a line or
+                        // two that each individually fit the width/height cap can still walk the
+                        // block past the bottom edge of the key. Reject sizes that would.
+                        if (fits && startY + blockHeight > width) fits = false;
 
                         if (!fits) continue;
 
-                        float currentY = (float)(verticalPosition * (width / 256.0));
+                        float currentY = startY;
 
                         foreach (var line in lines)
                         {

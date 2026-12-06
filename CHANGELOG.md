@@ -14,6 +14,9 @@ Fully removed from the plugin (source, settings panel, and manifest entry). It h
 ### 🧹 Housekeeping: button list reordered in the Stream Deck UI
 The actively maintained/newly built buttons now appear ahead of the original mhwlng buttons in the Stream Deck action list, and the "(New)" / "(Updated)" name prefixes used while those buttons were in progress have been dropped now that they're part of the regular lineup.
 
+### 🛠️ Fixed: multi-line auto-fit text could overflow past the bottom edge of a key
+The shared text-fitting logic used by every button's top/bottom text fields only checked that each line individually fit the key's width and a per-line height cap — it never checked that a wrapped multi-line block, stacked from its configured vertical position, stayed on the key. A block starting near the top could pick a font size that walked its lower lines off the bottom edge. It now rejects any font size that would push the block past the bottom edge, stepping down to a smaller size instead.
+
 ---
 ## New & Updated Features (v4.1.5)
 
