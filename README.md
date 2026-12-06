@@ -12,7 +12,7 @@ Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases · V
 
 - [Buttons](#buttons)
   - [Navigation & Exploration](#navigation--exploration): [Advanced Route](#advanced-route) · [On Foot Exploration](#on-foot-exploration) · [Exobiology](#exobiology) · [Nav Target Info](#nav-target-info) · [Lat / Long](#lat--long) · [Heading / Altitude](#heading--altitude) · [Planet Info](#planet-info) · [Gravity](#gravity) · [Galaxy Search](#galaxy-search)
-  - [Ship State](#ship-state): [Odyssey Ship Status](#odyssey-ship-status) · [Alert](#alert)
+  - [Ship State](#ship-state): [Odyssey Ship Status](#odyssey-ship-status) · [Supercruise Status](#supercruise-status) · [Hyperspace Status](#hyperspace-status) · [Alert](#alert)
   - [Controls](#controls): [Toggle](#toggle) · [Static / Repeating Static](#static--repeating-static) · [Route](#route) · [Power Pips](#power-pips) · [Dial / Firegroup Dial](#dial--firegroup-dial)
 - [Optional Button Images](#optional-button-images)
 - [Automatic Profile Switching](#automatic-profile-switching)
@@ -213,7 +213,7 @@ Opens a web browser to an external database page for your current location. Auto
 ## 🚀 Ship State
 
 ### Odyssey Ship Status
-A fully customizable ship/flight state display: every state gets its own optional image plus independent top and bottom text, each with its own color and vertical position. Leave the text fields blank on any state to use it as a pure image button. Replaces the deprecated original Ship Status Button.
+A fully customizable ship/flight state display: every state gets its own optional image plus independent top and bottom text, each with its own color and vertical position. Leave the text fields blank on any state to use it as a pure image button.
 
 ![Ship Status](https://github.com/macrossmerrell/streamdeck-elite/blob/d25031eb1ae25039aa0389b0475f9ae3cb868295/Elite/Images/Examples/shipstatusstates.png)
 
@@ -227,6 +227,18 @@ A fully customizable ship/flight state display: every state gets its own optiona
 
 **Additional settings:**
 - Not Active Image — a global fallback image shown whenever the current state doesn't have its own image configured, so the button never falls back to a blank/generic Stream Deck key
+
+### Supercruise Status
+A status + action button for the Supercruise key binding: shows why Supercruise can't be engaged right now (if anything), and presses the Supercruise binding regardless of that state — the display is informational, pressing is left up to the pilot. Every state is independently optional (image + top/bottom text + color/position/bold); a state with nothing configured leaves the button inert (same behavior as the other buttons' "unconfigured state" handling).
+
+**States covered:** Ready, Charging, Mass Locked, Cooldown, Docked, Landed.
+
+### Hyperspace Status
+The Hyperspace counterpart to Supercruise Status — presses the Hyperspace binding instead, and shares the same four hard stops (Mass Locked, Cooldown, Docked, Landed), but also covers the two things specific to a hyperspace jump that Supercruise doesn't care about: whether a destination is selected, and whether there's enough fuel left to complete the jump.
+
+**States covered:** Ready, Charging, Mass Locked, Cooldown, Docked, Landed, No Target (no system selected to jump to), No Fuel (main tank empty).
+
+Most people will want to place this twice on their Stream Deck — one as a Supercruise Status button, one as a Hyperspace Status button — so each key both shows and presses the jump type it's labeled for.
 
 ### Alert
 A single button that monitors multiple danger conditions simultaneously and cycles through active alerts every 2 seconds. Press the button to manually dismiss all active alerts.

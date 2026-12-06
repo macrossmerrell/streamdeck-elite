@@ -3,6 +3,18 @@
 All notable changes to this fork, newest first. For what the plugin's buttons currently do, see [README.md](README.md).
 
 ---
+## New & Updated Features (v4.2.0)
+
+### 🆕 New: Supercruise Status and Hyperspace Status buttons
+Two new status + action buttons for the FSD, one per jump type — see [README: Supercruise Status](README.md#supercruise-status) and [README: Hyperspace Status](README.md#hyperspace-status). Each shows why that jump type can't be engaged right now (if anything), while still pressing its binding on every press regardless of state. Every state is independently optional, so a button with nothing configured for the current state stays inert.
+
+### 🗑️ Removed: the deprecated Ship Status Button
+Fully removed from the plugin (source, settings panel, and manifest entry). It had been superseded by Odyssey Ship Status since v4.0.0 — see [README: Odyssey Ship Status](README.md#odyssey-ship-status).
+
+### 🧹 Housekeeping: button list reordered in the Stream Deck UI
+The actively maintained/newly built buttons now appear ahead of the original mhwlng buttons in the Stream Deck action list, and the "(New)" / "(Updated)" name prefixes used while those buttons were in progress have been dropped now that they're part of the regular lineup.
+
+---
 ## New & Updated Features (v4.1.5)
 
 ### 🆕 New: SRV High Beam support for the Toggle Button's Lights function
