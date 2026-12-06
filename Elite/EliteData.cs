@@ -43,6 +43,47 @@ namespace Elite
         // BaseJumpRange is the game's own "best case" figure (zero cargo, fuel for one jump).
         public static double UnladenMass { get; set; }
         public static double BaseJumpRange { get; set; }
+
+        // The game doesn't write out a live "current jump range" anywhere in the journal - the
+        // closest it gives us is BaseJumpRange (Loadout's MaxJumpRange: best case, empty cargo,
+        // fuel for one jump) and UnladenMass (hull + modules only, from that same event).
+        //
+        // Preferred: exact calculation from the ship's own FSD stats (see FsdData). Uses live mass
+        // (hull + modules + all fuel + cargo) and caps the fuel that can go into one jump. This
+        // correctly returns 0 when the main tank is empty - nothing to burn, so no jump, booster
+        // bonus included or not.
+        //
+        // Fallback (FSD not recognised): ratio estimate from the Loadout's MaxJumpRange, scaling it
+        // down by how much heavier the ship is right now versus that baseline unladen weight. This
+        // is an estimate, not the exact in-game formula (it ignores the small amount of fuel the
+        // baseline figure already assumes for one jump), but it tracks fuel burn and cargo weight
+        // closely enough for an at-a-glance readout.
+        public static double GetEstimatedJumpRangeLy()
+        {
+            if (FsdData.Known && UnladenMass > 0)
+            {
+                var fuel = StatusData?.Fuel;
+                var fuelMain = fuel?.FuelMain ?? 0;
+                var totalMass = UnladenMass + fuelMain + (fuel?.FuelReservoir ?? 0) + (StatusData?.Cargo ?? 0);
+
+                return FsdData.Range(totalMass, fuelMain);
+            }
+
+            if (BaseJumpRange <= 0 || UnladenMass <= 0)
+            {
+                return 0;
+            }
+
+            var currentTotalMass = UnladenMass + (StatusData?.Fuel?.FuelMain ?? 0) + (StatusData?.Cargo ?? 0);
+
+            if (currentTotalMass <= 0)
+            {
+                return 0;
+            }
+
+            return BaseJumpRange * (UnladenMass / currentTotalMass);
+        }
+
         public static string StarClass { get; set; }
         public static string StarSystem { get; set; }
         public static SystemPosition CurrentStarPos { get; set; }

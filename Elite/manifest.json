@@ -2,6 +2,96 @@
   "Actions": [
     {
       "Icon": "Images/icon",
+      "Name": "Odyssey Ship Status Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Elite Dangerous Odyssey Ship Status Button - flight state image plus configurable top/bottom text",
+      "UUID": "com.mhwlng.elite.odysseyshipstatus",
+      "PropertyInspectorPath": "PropertyInspector/Elite/OdysseyShipStatus.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "On Foot Exploration Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Elite Dangerous On Foot Exploration - oxygen, health, temperature, gravity, atmosphere, thermal",
+      "UUID": "com.mhwlng.elite.onfootexploration",
+      "PropertyInspectorPath": "PropertyInspector/Elite/OnFootExploration.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "Route Advanced Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Elite Dangerous Route Advanced Button - LY remaining, next system distance, fuel, progress %",
+      "UUID": "com.mhwlng.elite.routeadv",
+      "PropertyInspectorPath": "PropertyInspector/Elite/RouteAdv.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "Supercruise Status Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Elite Dangerous Supercruise Status Button",
+      "UUID": "com.mhwlng.elite.supercruisestatus",
+      "PropertyInspectorPath": "PropertyInspector/Elite/SupercruiseStatus.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "Hyperspace Status Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Elite Dangerous Hyperspace Status Button",
+      "UUID": "com.mhwlng.elite.hyperspacestatus",
+      "PropertyInspectorPath": "PropertyInspector/Elite/HyperspaceStatus.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "Static Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "Tooltip": "Elite Dangerous Static Button",
+      "UUID": "com.mhwlng.elite.static",
+      "PropertyInspectorPath": "PropertyInspector/Elite/Static.html"
+    },
+    {
+      "Icon": "Images/icon",
       "Name": "Heading/Altitude Button",
       "States": [
         {
@@ -44,51 +134,6 @@
       "Tooltip": "Opens INARA, EDSM, or Spansh for current system, station, or body",
       "UUID": "com.mhwlng.elite.galaxysearch",
       "PropertyInspectorPath": "PropertyInspector/Elite/GalaxySearch.html"
-    },
-    {
-      "Icon": "Images/icon",
-      "Name": "(New) Odyssey Ship Status Button",
-      "States": [
-        {
-          "Image": "Images/Default",
-          "TitleAlignment": "bottom",
-          "FontSize": "8"
-        }
-      ],
-      "SupportedInMultiActions": false,
-      "Tooltip": "Elite Dangerous Odyssey Ship Status Button - flight state image plus configurable top/bottom text",
-      "UUID": "com.mhwlng.elite.odysseyshipstatus",
-      "PropertyInspectorPath": "PropertyInspector/Elite/OdysseyShipStatus.html"
-    },
-    {
-      "Icon": "Images/icon",
-      "Name": "(New) On Foot Exploration Button",
-      "States": [
-        {
-          "Image": "Images/Default",
-          "TitleAlignment": "bottom",
-          "FontSize": "8"
-        }
-      ],
-      "SupportedInMultiActions": false,
-      "Tooltip": "Elite Dangerous On Foot Exploration - oxygen, health, temperature, gravity, atmosphere, thermal",
-      "UUID": "com.mhwlng.elite.onfootexploration",
-      "PropertyInspectorPath": "PropertyInspector/Elite/OnFootExploration.html"
-    },
-    {
-      "Icon": "Images/icon",
-      "Name": "(New) Route Advanced Button",
-      "States": [
-        {
-          "Image": "Images/Default",
-          "TitleAlignment": "bottom",
-          "FontSize": "8"
-        }
-      ],
-      "SupportedInMultiActions": false,
-      "Tooltip": "Elite Dangerous Route Advanced Button - LY remaining, next system distance, fuel, progress %",
-      "UUID": "com.mhwlng.elite.routeadv",
-      "PropertyInspectorPath": "PropertyInspector/Elite/RouteAdv.html"
     },
     {
       "Icon": "Images/icon",
@@ -182,21 +227,6 @@
     },
     {
       "Icon": "Images/icon",
-      "Name": "(Depreciated) Ship Status Button",
-      "States": [
-        {
-          "Image": "Images/Default",
-          "TitleAlignment": "bottom",
-          "FontSize": "8"
-        }
-      ],
-      "SupportedInMultiActions": false,
-      "Tooltip": "Elite Dangerous Ship Status Button - displays current flight state image",
-      "UUID": "com.mhwlng.elite.shipstatus",
-      "PropertyInspectorPath": "PropertyInspector/Elite/ShipStatus.html"
-    },
-    {
-      "Icon": "Images/icon",
       "Name": "Alarm Button",
       "States": [
         {
@@ -254,21 +284,6 @@
       "Tooltip": "Elite Dangerous Power Distributor Button",
       "UUID": "com.mhwlng.elite.power",
       "PropertyInspectorPath": "PropertyInspector/Elite/Power.html"
-    },
-    {
-      "Icon": "Images/icon",
-      "Name": "(Updated) Static Button",
-      "States": [
-        {
-          "Image": "Images/Default",
-          "TitleAlignment": "bottom",
-          "FontSize": "8"
-        }
-      ],
-      "SupportedInMultiActions": true,
-      "Tooltip": "Elite Dangerous Static Button",
-      "UUID": "com.mhwlng.elite.static",
-      "PropertyInspectorPath": "PropertyInspector/Elite/Static.html"
     },
     {
       "Icon": "Images/icon",

@@ -412,47 +412,9 @@ namespace Elite.Buttons
             return (done / (double)EliteData.TotalJumpsInRoute) * 100.0;
         }
 
-        // The game doesn't write out a live "current jump range" anywhere in the journal - the
-        // closest it gives us is BaseJumpRange (Loadout's MaxJumpRange: best case, empty cargo,
-        // fuel for one jump) and UnladenMass (hull + modules only, from that same event).
-        //
-        // FSD jump range scales roughly inversely with total ship mass, so we approximate today's
-        // range by scaling BaseJumpRange down using how much heavier the ship is right now (current
-        // fuel + cargo on top of UnladenMass) versus that baseline unladen weight:
-        //
-        //     estimate = BaseJumpRange x (UnladenMass / currentTotalMass)
-        //
-        // This is an estimate, not the exact in-game formula (it ignores the small amount of fuel
-        // the baseline figure already assumes for one jump), but it tracks fuel burn and cargo
-        // weight closely enough for an at-a-glance Stream Deck readout.
-        private double GetEstimatedJumpRangeLy()
-        {
-            // Preferred: exact calculation from the ship's own FSD stats (see FsdData). Uses live
-            // mass (hull + modules + all fuel + cargo) and caps the fuel that can go into one jump.
-            if (FsdData.Known && EliteData.UnladenMass > 0)
-            {
-                var fuel = EliteData.StatusData?.Fuel;
-                var fuelMain = fuel?.FuelMain ?? 0;
-                var totalMass = EliteData.UnladenMass + fuelMain + (fuel?.FuelReservoir ?? 0) + (EliteData.StatusData?.Cargo ?? 0);
-
-                return FsdData.Range(totalMass, fuelMain);
-            }
-
-            // Fallback (FSD not recognised): ratio estimate from the Loadout's MaxJumpRange.
-            if (EliteData.BaseJumpRange <= 0 || EliteData.UnladenMass <= 0)
-            {
-                return 0;
-            }
-
-            var currentTotalMass = EliteData.UnladenMass + GetFuelLevel() + (EliteData.StatusData?.Cargo ?? 0);
-
-            if (currentTotalMass <= 0)
-            {
-                return 0;
-            }
-
-            return EliteData.BaseJumpRange * (EliteData.UnladenMass / currentTotalMass);
-        }
+        // See EliteData.GetEstimatedJumpRangeLy for the formula - shared with the Hyperspace
+        // Status button's "enough fuel to jump" check, so both read the same number.
+        private double GetEstimatedJumpRangeLy() => EliteData.GetEstimatedJumpRangeLy();
 
         // ===================== cycling helpers =====================
 
