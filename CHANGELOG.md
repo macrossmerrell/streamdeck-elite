@@ -3,6 +3,12 @@
 All notable changes to this fork, newest first. For what the plugin's buttons currently do, see [README.md](README.md).
 
 ---
+## New & Updated Features (v4.2.1)
+
+### 🆕 New: Unavailable state for Supercruise Status and Hyperspace Status
+Both buttons now recognize when the pilot isn't in the main ship at all — SRV, fighter, on foot, an Apex taxi, or a non-ship vehicle like the Nomad lander. Previously they'd fall back to whatever their other states happened to resolve to (e.g. Hyperspace showing "No Fuel", Supercruise showing "Ready") even though neither binding does anything in that situation. A new **Unavailable** state, with its own image/text/color/position/bold, now takes priority over every other state whenever `StatusData.InMainShip` is false.
+
+---
 ## New & Updated Features (v4.2.0)
 
 ### 🆕 New: Supercruise Status and Hyperspace Status buttons

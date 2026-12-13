@@ -28,15 +28,16 @@ namespace Elite.Buttons
         // Priority order - first matching condition wins.
         private enum State
         {
-            Docked = 0,
-            Landed = 1,
-            MassLocked = 2,
-            Cooldown = 3,
-            Charging = 4,
-            NoTarget = 5,
-            NoFuel = 6,
-            Jumping = 7,
-            Ready = 8
+            Unavailable = 0,
+            Docked = 1,
+            Landed = 2,
+            MassLocked = 3,
+            Cooldown = 4,
+            Charging = 5,
+            NoTarget = 6,
+            NoFuel = 7,
+            Jumping = 8,
+            Ready = 9
         }
 
         protected class PluginSettings
@@ -127,7 +128,16 @@ namespace Elite.Buttons
                     JumpingBottomText = string.Empty,
                     JumpingBottomTextColor = "#ffffff",
                     JumpingBottomTextVerticalPosition = "190",
-                    JumpingBold = "true"
+                    JumpingBold = "true",
+
+                    UnavailableImageFilename = string.Empty,
+                    UnavailableTopText = string.Empty,
+                    UnavailableTopTextColor = "#ffffff",
+                    UnavailableTopTextVerticalPosition = "5",
+                    UnavailableBottomText = string.Empty,
+                    UnavailableBottomTextColor = "#ffffff",
+                    UnavailableBottomTextVerticalPosition = "190",
+                    UnavailableBold = "true"
                 };
             }
 
@@ -225,6 +235,17 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "jumpingBottomTextColor")] public string JumpingBottomTextColor { get; set; }
             [JsonProperty(PropertyName = "jumpingBottomTextVerticalPosition")] public string JumpingBottomTextVerticalPosition { get; set; }
             [JsonProperty(PropertyName = "jumpingBold")] public string JumpingBold { get; set; }
+
+            // Unavailable - not in the main ship (SRV, fighter, on foot, taxi, a non-ship vehicle
+            // like the Nomad lander, etc.) - none of this button's other states make sense there
+            [FilenameProperty][JsonProperty(PropertyName = "unavailableImage")] public string UnavailableImageFilename { get; set; }
+            [JsonProperty(PropertyName = "unavailableTopText")] public string UnavailableTopText { get; set; }
+            [JsonProperty(PropertyName = "unavailableTopTextColor")] public string UnavailableTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "unavailableTopTextVerticalPosition")] public string UnavailableTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "unavailableBottomText")] public string UnavailableBottomText { get; set; }
+            [JsonProperty(PropertyName = "unavailableBottomTextColor")] public string UnavailableBottomTextColor { get; set; }
+            [JsonProperty(PropertyName = "unavailableBottomTextVerticalPosition")] public string UnavailableBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "unavailableBold")] public string UnavailableBold { get; set; }
         }
 
         private PluginSettings settings;
@@ -247,6 +268,10 @@ namespace Elite.Buttons
         private State DetermineState()
         {
             var s = EliteData.StatusData;
+
+            // Not in the main ship - SRV, fighter, on foot, taxi, a non-ship vehicle like the
+            // Nomad lander, etc. None of the states below apply; the FSD binding has nothing to do.
+            if (!s.InMainShip) return State.Unavailable;
 
             if (s.Docked) return State.Docked;
             if (s.Landed) return State.Landed;
@@ -287,6 +312,8 @@ namespace Elite.Buttons
                     return (asset?.File, asset?.IsGif ?? false, settings.MassLockedTopText, ParseColor(settings.MassLockedTopTextColor), ParsePos(settings.MassLockedTopTextVerticalPosition, 5), settings.MassLockedBottomText, ParseColor(settings.MassLockedBottomTextColor), ParsePos(settings.MassLockedBottomTextVerticalPosition, 190), settings.MassLockedBold == "true");
                 case State.Cooldown:
                     return (asset?.File, asset?.IsGif ?? false, settings.CooldownTopText, ParseColor(settings.CooldownTopTextColor), ParsePos(settings.CooldownTopTextVerticalPosition, 5), settings.CooldownBottomText, ParseColor(settings.CooldownBottomTextColor), ParsePos(settings.CooldownBottomTextVerticalPosition, 190), settings.CooldownBold == "true");
+                case State.Unavailable:
+                    return (asset?.File, asset?.IsGif ?? false, settings.UnavailableTopText, ParseColor(settings.UnavailableTopTextColor), ParsePos(settings.UnavailableTopTextVerticalPosition, 5), settings.UnavailableBottomText, ParseColor(settings.UnavailableBottomTextColor), ParsePos(settings.UnavailableBottomTextVerticalPosition, 190), settings.UnavailableBold == "true");
                 case State.Docked:
                     return (asset?.File, asset?.IsGif ?? false, settings.DockedTopText, ParseColor(settings.DockedTopTextColor), ParsePos(settings.DockedTopTextVerticalPosition, 5), settings.DockedBottomText, ParseColor(settings.DockedBottomTextColor), ParsePos(settings.DockedBottomTextVerticalPosition, 190), settings.DockedBold == "true");
                 case State.Landed:
@@ -477,6 +504,7 @@ namespace Elite.Buttons
             LoadImage(State.Charging, settings.ChargingImageFilename);
             LoadImage(State.MassLocked, settings.MassLockedImageFilename);
             LoadImage(State.Cooldown, settings.CooldownImageFilename);
+            LoadImage(State.Unavailable, settings.UnavailableImageFilename);
             LoadImage(State.Docked, settings.DockedImageFilename);
             LoadImage(State.Landed, settings.LandedImageFilename);
             LoadImage(State.NoTarget, settings.NoTargetImageFilename);
@@ -506,6 +534,12 @@ namespace Elite.Buttons
             if (string.IsNullOrEmpty(settings.CooldownBottomTextColor)) settings.CooldownBottomTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.CooldownBottomTextVerticalPosition)) settings.CooldownBottomTextVerticalPosition = "190";
             if (string.IsNullOrEmpty(settings.CooldownBold)) settings.CooldownBold = "true";
+
+            if (string.IsNullOrEmpty(settings.UnavailableTopTextColor)) settings.UnavailableTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.UnavailableTopTextVerticalPosition)) settings.UnavailableTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.UnavailableBottomTextColor)) settings.UnavailableBottomTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.UnavailableBottomTextVerticalPosition)) settings.UnavailableBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.UnavailableBold)) settings.UnavailableBold = "true";
 
             if (string.IsNullOrEmpty(settings.DockedTopTextColor)) settings.DockedTopTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.DockedTopTextVerticalPosition)) settings.DockedTopTextVerticalPosition = "5";

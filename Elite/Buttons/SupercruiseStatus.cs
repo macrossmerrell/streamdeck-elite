@@ -25,14 +25,15 @@ namespace Elite.Buttons
         // target or fuel - entering Supercruise doesn't burn fuel and has nowhere it needs to aim.
         private enum State
         {
-            Docked = 0,
-            Landed = 1,
-            MassLocked = 2,
-            Cooldown = 3,
-            Activation = 4,
-            Charging = 5,
-            Active = 6,
-            Ready = 7
+            Unavailable = 0,
+            Docked = 1,
+            Landed = 2,
+            MassLocked = 3,
+            Cooldown = 4,
+            Activation = 5,
+            Charging = 6,
+            Active = 7,
+            Ready = 8
         }
 
         protected class PluginSettings
@@ -114,7 +115,16 @@ namespace Elite.Buttons
                     ActivationBottomText = string.Empty,
                     ActivationBottomTextColor = "#ffffff",
                     ActivationBottomTextVerticalPosition = "190",
-                    ActivationBold = "true"
+                    ActivationBold = "true",
+
+                    UnavailableImageFilename = string.Empty,
+                    UnavailableTopText = string.Empty,
+                    UnavailableTopTextColor = "#ffffff",
+                    UnavailableTopTextVerticalPosition = "5",
+                    UnavailableBottomText = string.Empty,
+                    UnavailableBottomTextColor = "#ffffff",
+                    UnavailableBottomTextVerticalPosition = "190",
+                    UnavailableBold = "true"
                 };
             }
 
@@ -202,6 +212,17 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "activationBottomTextColor")] public string ActivationBottomTextColor { get; set; }
             [JsonProperty(PropertyName = "activationBottomTextVerticalPosition")] public string ActivationBottomTextVerticalPosition { get; set; }
             [JsonProperty(PropertyName = "activationBold")] public string ActivationBold { get; set; }
+
+            // Unavailable - not in the main ship (SRV, fighter, on foot, taxi, a non-ship vehicle
+            // like the Nomad lander, etc.) - none of this button's other states make sense there
+            [FilenameProperty][JsonProperty(PropertyName = "unavailableImage")] public string UnavailableImageFilename { get; set; }
+            [JsonProperty(PropertyName = "unavailableTopText")] public string UnavailableTopText { get; set; }
+            [JsonProperty(PropertyName = "unavailableTopTextColor")] public string UnavailableTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "unavailableTopTextVerticalPosition")] public string UnavailableTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "unavailableBottomText")] public string UnavailableBottomText { get; set; }
+            [JsonProperty(PropertyName = "unavailableBottomTextColor")] public string UnavailableBottomTextColor { get; set; }
+            [JsonProperty(PropertyName = "unavailableBottomTextVerticalPosition")] public string UnavailableBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "unavailableBold")] public string UnavailableBold { get; set; }
         }
 
         private PluginSettings settings;
@@ -224,6 +245,10 @@ namespace Elite.Buttons
         private State DetermineState()
         {
             var s = EliteData.StatusData;
+
+            // Not in the main ship - SRV, fighter, on foot, taxi, a non-ship vehicle like the
+            // Nomad lander, etc. None of the states below apply; the FSD binding has nothing to do.
+            if (!s.InMainShip) return State.Unavailable;
 
             if (s.Docked) return State.Docked;
             if (s.Landed) return State.Landed;
@@ -262,6 +287,8 @@ namespace Elite.Buttons
                     return (asset?.File, asset?.IsGif ?? false, settings.ActiveTopText, ParseColor(settings.ActiveTopTextColor), ParsePos(settings.ActiveTopTextVerticalPosition, 5), settings.ActiveBottomText, ParseColor(settings.ActiveBottomTextColor), ParsePos(settings.ActiveBottomTextVerticalPosition, 190), settings.ActiveBold == "true");
                 case State.Activation:
                     return (asset?.File, asset?.IsGif ?? false, settings.ActivationTopText, ParseColor(settings.ActivationTopTextColor), ParsePos(settings.ActivationTopTextVerticalPosition, 5), settings.ActivationBottomText, ParseColor(settings.ActivationBottomTextColor), ParsePos(settings.ActivationBottomTextVerticalPosition, 190), settings.ActivationBold == "true");
+                case State.Unavailable:
+                    return (asset?.File, asset?.IsGif ?? false, settings.UnavailableTopText, ParseColor(settings.UnavailableTopTextColor), ParsePos(settings.UnavailableTopTextVerticalPosition, 5), settings.UnavailableBottomText, ParseColor(settings.UnavailableBottomTextColor), ParsePos(settings.UnavailableBottomTextVerticalPosition, 190), settings.UnavailableBold == "true");
                 default:
                     return (null, false, null, Color.White, 5, null, Color.White, 190, true);
             }
@@ -442,6 +469,7 @@ namespace Elite.Buttons
             LoadImage(State.Charging, settings.ChargingImageFilename);
             LoadImage(State.MassLocked, settings.MassLockedImageFilename);
             LoadImage(State.Cooldown, settings.CooldownImageFilename);
+            LoadImage(State.Unavailable, settings.UnavailableImageFilename);
             LoadImage(State.Docked, settings.DockedImageFilename);
             LoadImage(State.Landed, settings.LandedImageFilename);
             LoadImage(State.Active, settings.ActiveImageFilename);
@@ -470,6 +498,12 @@ namespace Elite.Buttons
             if (string.IsNullOrEmpty(settings.CooldownBottomTextColor)) settings.CooldownBottomTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.CooldownBottomTextVerticalPosition)) settings.CooldownBottomTextVerticalPosition = "190";
             if (string.IsNullOrEmpty(settings.CooldownBold)) settings.CooldownBold = "true";
+
+            if (string.IsNullOrEmpty(settings.UnavailableTopTextColor)) settings.UnavailableTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.UnavailableTopTextVerticalPosition)) settings.UnavailableTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.UnavailableBottomTextColor)) settings.UnavailableBottomTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.UnavailableBottomTextVerticalPosition)) settings.UnavailableBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.UnavailableBold)) settings.UnavailableBold = "true";
 
             if (string.IsNullOrEmpty(settings.DockedTopTextColor)) settings.DockedTopTextColor = "#ffffff";
             if (string.IsNullOrEmpty(settings.DockedTopTextVerticalPosition)) settings.DockedTopTextVerticalPosition = "5";

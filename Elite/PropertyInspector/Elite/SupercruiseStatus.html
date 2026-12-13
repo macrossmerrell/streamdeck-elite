@@ -40,6 +40,78 @@
 
     <hr>
 
+    <!-- Unavailable -->
+    <div type="group" class="sdpi-item">
+        <div class="sdpi-item-label">Unavailable</div>
+        <div class="sdpi-item-group">
+            <div class="sdpi-item" id="dvUnavailableImage">
+                <div class="sdpi-item-label" onclick="clearFileName('unavailableImage');">Image</div>
+                <div class="sdpi-item-group file">
+                    <input class="sdpi-item-value sdProperty sdFile" type="file" id="unavailableImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                    <label class="sdpi-file-info" for="unavailableImage" id="unavailableImageFilename">No file...</label>
+                    <label class="sdpi-file-label" for="unavailableImage">Choose file...</label>
+                </div>
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Top Text</div>
+                <textarea class="sdpi-item-value sdProperty" id="unavailableTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+            </div>
+            <div type="color" class="sdpi-item">
+                <div class="sdpi-item-label">Top Text Color</div>
+                <input class="sdpi-item-value sdProperty" type="color" id="unavailableTopTextColor" oninput="setSettings()">
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Top Text Position</div>
+                <select class="sdpi-item-value select sdProperty" id="unavailableTopTextVerticalPosition" oninput="setSettings()">
+                    <option value="5" selected>Very Top</option>
+                    <option value="14">Top</option>
+                    <option value="34">Top-Middle</option>
+                    <option value="60">Upper Middle</option>
+                    <option value="80">Center</option>
+                    <option value="100">Lower Middle</option>
+                    <option value="128">Bottom</option>
+                    <option value="144">Lower Bottom</option>
+                    <option value="160">Very Bottom</option>
+                    <option value="175">Near Edge</option>
+                    <option value="190">Edge</option>
+                </select>
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Bottom Text</div>
+                <textarea class="sdpi-item-value sdProperty" id="unavailableBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+            </div>
+            <div type="color" class="sdpi-item">
+                <div class="sdpi-item-label">Bottom Text Color</div>
+                <input class="sdpi-item-value sdProperty" type="color" id="unavailableBottomTextColor" oninput="setSettings()">
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Bottom Text Position</div>
+                <select class="sdpi-item-value select sdProperty" id="unavailableBottomTextVerticalPosition" oninput="setSettings()">
+                    <option value="5">Very Top</option>
+                    <option value="14">Top</option>
+                    <option value="34">Top-Middle</option>
+                    <option value="60">Upper Middle</option>
+                    <option value="80">Center</option>
+                    <option value="100">Lower Middle</option>
+                    <option value="128">Bottom</option>
+                    <option value="144">Lower Bottom</option>
+                    <option value="160">Very Bottom</option>
+                    <option value="175">Near Edge</option>
+                    <option value="190" selected>Edge</option>
+                </select>
+            </div>
+            <div class="sdpi-item">
+                <div class="sdpi-item-label">Bold</div>
+                <select class="sdpi-item-value select sdProperty" id="unavailableBold" oninput="setSettings()">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
     <!-- Ready -->
     <div type="group" class="sdpi-item">
         <div class="sdpi-item-label">Ready</div>
