@@ -231,12 +231,12 @@ A fully customizable ship/flight state display: every state gets its own optiona
 ### Supercruise Status
 A status + action button for the Supercruise key binding: shows why Supercruise can't be engaged right now (if anything), and presses the Supercruise binding regardless of that state — the display is informational, pressing is left up to the pilot. Every state is independently optional (image + top/bottom text + color/position/bold); a state with nothing configured leaves the button inert (same behavior as the other buttons' "unconfigured state" handling).
 
-**States covered:** Ready, Charging, Mass Locked, Cooldown, Docked, Landed.
+**States covered:** Unavailable (not in the main ship — SRV, fighter, on foot, taxi, a non-ship vehicle like the Nomad lander, etc.), Ready, Charging, Activation (the 3, 2, 1... countdown as the FSD drops the ship into supercruise), Active (currently in supercruise), Mass Locked, Cooldown, Docked, Landed.
 
 ### Hyperspace Status
-The Hyperspace counterpart to Supercruise Status — presses the Hyperspace binding instead, and shares the same four hard stops (Mass Locked, Cooldown, Docked, Landed), but also covers the two things specific to a hyperspace jump that Supercruise doesn't care about: whether a destination is selected, and whether there's enough fuel left to complete the jump.
+The Hyperspace counterpart to Supercruise Status — presses the Hyperspace binding instead, and shares the same hard stops (Unavailable, Mass Locked, Cooldown, Docked, Landed), but also covers things specific to a hyperspace jump that Supercruise doesn't care about: whether a destination is selected, whether there's enough fuel left to complete the jump, and the jump itself.
 
-**States covered:** Ready, Charging, Mass Locked, Cooldown, Docked, Landed, No Target (no system selected to jump to), No Fuel (main tank empty).
+**States covered:** Unavailable (not in the main ship — SRV, fighter, on foot, taxi, a non-ship vehicle like the Nomad lander, etc.), Ready, Charging, Jumping (the jump itself), Mass Locked, Cooldown, Docked, Landed, No Target (no system selected to jump to), No Fuel (main tank empty).
 
 Most people will want to place this twice on their Stream Deck — one as a Supercruise Status button, one as a Hyperspace Status button — so each key both shows and presses the jump type it's labeled for.
 
