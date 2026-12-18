@@ -912,6 +912,7 @@ namespace Elite.Buttons
         private bool _dockingGranted = false;
         private bool _approachingBody = false;
         private bool _inNoFireZone = false;
+        private DateTime _undockedTime = DateTime.MinValue;
         private bool _isHyperspaceJump = false;
         private double _previousAltitude = 0;
         private DateTime _liftoffTime = DateTime.MinValue;
@@ -1110,7 +1111,11 @@ namespace Elite.Buttons
             if (_dockingGranted)
                 return OdysseyShipStatusState.StationApproach;
 
-            if (_inNoFireZone)
+            // No-Fire Zone isn't a real Status.json flag - it's inferred from Undocked, and
+            // nothing else fires to clear it again if the ship never jumps anywhere afterward
+            // (SupercruiseExit/Docked/DockingCancelled are the only other things that do). Expire
+            // it on its own after a generous window so the button doesn't get stuck here forever.
+            if (_inNoFireZone && (DateTime.Now - _undockedTime).TotalSeconds <= 60)
                 return OdysseyShipStatusState.NoFireZone;
 
             return OdysseyShipStatusState.NormalSpace;
@@ -1406,6 +1411,7 @@ namespace Elite.Buttons
 
                 case "Undocked":
                     _inNoFireZone = true;
+                    _undockedTime = DateTime.Now;
                     break;
             }
 

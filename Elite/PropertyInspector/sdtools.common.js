@@ -203,7 +203,30 @@ document.addEventListener('DOMContentLoaded', function () {
     normalizeGroupCards();
     colorizeGroupCards();
     subdivideCardFields();
+    addClearFileLinks();
 });
+
+/* The only way to unset a chosen file is clicking its label (onclick="clearFileName(...)"),
+   and nothing on the label itself says so - it reads as plain, non-interactive text otherwise.
+   Inject a small, always-visible "Clear" link next to the file picker instead of hand-adding
+   one to every one of these across every button's Property Inspector HTML. */
+function addClearFileLinks() {
+    var labels = document.querySelectorAll('.sdpi-item-label[onclick]');
+    Array.prototype.forEach.call(labels, function (label) {
+        var match = /clearFileName\('([^']+)'\)/.exec(label.getAttribute('onclick') || '');
+        if (!match) return;
+
+        var fileGroup = label.parentElement.querySelector('.sdpi-item-group.file');
+        if (!fileGroup || fileGroup.querySelector('.sdpi-clear-link')) return;
+
+        var id = match[1];
+        var clear = document.createElement('span');
+        clear.className = 'sdpi-clear-link';
+        clear.textContent = 'Clear';
+        clear.onclick = function () { clearFileName(id); };
+        fileGroup.appendChild(clear);
+    });
+}
 
 /** GROUP CARD COLOR-CODING (Elite) */
 /* Gives every section card its own accent color and a monogram badge, derived

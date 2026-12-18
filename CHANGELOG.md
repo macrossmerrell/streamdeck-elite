@@ -3,6 +3,15 @@
 All notable changes to this fork, newest first. For what the plugin's buttons currently do, see [README.md](README.md).
 
 ---
+## New & Updated Features (v4.2.2)
+
+### 🛠️ Fixed: Odyssey Ship Status could get stuck on No-Fire Zone (or blank)
+No-Fire Zone isn't a real `Status.json` flag — it's inferred from the `Undocked` journal event, and nothing clears it again if the ship never jumps to supercruise or docks afterward. If you just flew around in normal space after undocking, the button could stay stuck on No-Fire Zone (or blank, if that state wasn't configured) indefinitely. It now expires 60 seconds after undocking, falling back to Normal Space like it should.
+
+### 🎨 Improved: Property Inspector now has a visible way to clear a chosen image
+Every image field already supported clearing the file by clicking its "Image" label, but nothing indicated that — it just looked like plain text. A small, always-visible **Clear** link now appears next to every file picker across all buttons' Property Inspector pages.
+
+---
 ## New & Updated Features (v4.2.1)
 
 ### 🆕 New: Unavailable state for Supercruise Status and Hyperspace Status

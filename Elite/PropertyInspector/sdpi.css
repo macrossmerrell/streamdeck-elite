@@ -352,6 +352,17 @@ table > caption {
   content: "";
 }
 
+/* A persistent "Clear" link is injected next to every file field by sdtools.common.js
+   (addClearFileLinks) - see .sdpi-clear-link below. */
+.sdpi-clear-link {
+  cursor: pointer;
+  color: #7397d2;
+  text-decoration: underline;
+  font-size: 9pt;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
 .sdpi-test,
 .sdpi-item-value {
   flex: 1 0 0;
