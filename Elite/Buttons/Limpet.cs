@@ -30,6 +30,19 @@ namespace Elite.Buttons
                     SecondaryImageFilename = string.Empty,
                     PrimaryColor = "#ffffff",
                     SecondaryColor = "#ffffff",
+
+                    PrimaryTopText = string.Empty,
+                    PrimaryTopTextColor = "#ffffff",
+                    PrimaryTopTextVerticalPosition = "5",
+                    PrimaryBottomTextVerticalPosition = "190",
+                    PrimaryBold = "true",
+
+                    SecondaryTopText = string.Empty,
+                    SecondaryTopTextColor = "#ffffff",
+                    SecondaryTopTextVerticalPosition = "5",
+                    SecondaryBottomTextVerticalPosition = "190",
+                    SecondaryBold = "true",
+
                     ClickSoundFilename = string.Empty,
                     ErrorSoundFilename = string.Empty
                 };
@@ -43,19 +56,34 @@ namespace Elite.Buttons
             [JsonProperty(PropertyName = "fire")]
             public string Fire { get; set; }
 
+            // Enabled - the commander has limpets and nothing is blocking firing them
             [FilenameProperty]
             [JsonProperty(PropertyName = "primaryImage")]
             public string PrimaryImageFilename { get; set; }
 
+            // Quantity color - set to #ff00ff to hide the limpet count entirely
+            [JsonProperty(PropertyName = "primaryColor")]
+            public string PrimaryColor { get; set; }
+
+            [JsonProperty(PropertyName = "primaryTopText")] public string PrimaryTopText { get; set; }
+            [JsonProperty(PropertyName = "primaryTopTextColor")] public string PrimaryTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "primaryTopTextVerticalPosition")] public string PrimaryTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "primaryBottomTextVerticalPosition")] public string PrimaryBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "primaryBold")] public string PrimaryBold { get; set; }
+
+            // Disabled - out of limpets, or on foot/in an SRV/docked/landed/gear down/mid-jump
             [FilenameProperty]
             [JsonProperty(PropertyName = "secondaryImage")]
             public string SecondaryImageFilename { get; set; }
 
-            [JsonProperty(PropertyName = "primaryColor")]
-            public string PrimaryColor { get; set; }
-
             [JsonProperty(PropertyName = "secondaryColor")]
             public string SecondaryColor { get; set; }
+
+            [JsonProperty(PropertyName = "secondaryTopText")] public string SecondaryTopText { get; set; }
+            [JsonProperty(PropertyName = "secondaryTopTextColor")] public string SecondaryTopTextColor { get; set; }
+            [JsonProperty(PropertyName = "secondaryTopTextVerticalPosition")] public string SecondaryTopTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "secondaryBottomTextVerticalPosition")] public string SecondaryBottomTextVerticalPosition { get; set; }
+            [JsonProperty(PropertyName = "secondaryBold")] public string SecondaryBold { get; set; }
 
             [FilenameProperty]
             [JsonProperty(PropertyName = "clickSound")]
@@ -84,9 +112,6 @@ namespace Elite.Buttons
         private SolidBrush _primaryBrush = new SolidBrush(Color.White);
         private SolidBrush _secondaryBrush = new SolidBrush(Color.White);
 
-        private readonly Font drawFont = new Font("Arial", 60);
-
-
         private async Task HandleDisplay()
         {
             _lastDrawnVersion = EliteData.DataVersion;
@@ -113,65 +138,67 @@ namespace Elite.Buttons
                               //EliteData.StatusData.HardpointsDeployed
                               );
 
+            // "Enabled" here means the commander has limpets to fire and nothing is blocking
+            // firing them right now - it has nothing to do with which fire group is selected;
+            // the Firegroup/Fire settings above only decide what KeyPressed presses.
+            var isPrimary = EliteData.LimpetCount > 0 && !isDisabled;
 
-            var myBitmap = EliteData.LimpetCount > 0 && !isDisabled  ? _primaryImage : _secondaryImage;
-            var imgBase64 = EliteData.LimpetCount > 0 && !isDisabled ? _primaryFile : _secondaryFile;
-            var bitmapImageIsGif = EliteData.LimpetCount > 0 && !isDisabled ? _primaryImageIsGif : _secondaryImageIsGif;
-            var textBrush = EliteData.LimpetCount > 0 && !isDisabled ? _primaryBrush : _secondaryBrush;
-            var textHtmlColor = EliteData.LimpetCount > 0 && !isDisabled ? settings.PrimaryColor : settings.SecondaryColor;
+            var myBitmap = isPrimary ? _primaryImage : _secondaryImage;
+            var imgBase64 = isPrimary ? _primaryFile : _secondaryFile;
+            var bitmapImageIsGif = isPrimary ? _primaryImageIsGif : _secondaryImageIsGif;
+            var quantityColor = isPrimary ? _primaryBrush.Color : _secondaryBrush.Color;
+            var quantityHtmlColor = isPrimary ? settings.PrimaryColor : settings.SecondaryColor;
+            var topText = isPrimary ? settings.PrimaryTopText : settings.SecondaryTopText;
 
+            var converter = new ColorConverter();
+            Color ParseColor(string hex) => string.IsNullOrEmpty(hex) ? Color.White : (Color)converter.ConvertFromString(hex);
+            double ParsePos(string v, double fallback) => double.TryParse(v, out double p) ? p : fallback;
+
+            var topColor = ParseColor(isPrimary ? settings.PrimaryTopTextColor : settings.SecondaryTopTextColor);
+            var topPos = ParsePos(isPrimary ? settings.PrimaryTopTextVerticalPosition : settings.SecondaryTopTextVerticalPosition, 5);
+            var bottomPos = ParsePos(isPrimary ? settings.PrimaryBottomTextVerticalPosition : settings.SecondaryBottomTextVerticalPosition, 190);
+            var bold = (isPrimary ? settings.PrimaryBold : settings.SecondaryBold) == "true";
+
+            // #ff00ff is a long-standing magic value that hides the limpet count entirely.
+            var quantityText = EliteData.LimpetCount > 0 && quantityHtmlColor != "#ff00ff" ? EliteData.LimpetCount.ToString() : null;
+
+            if (bitmapImageIsGif)
             {
-                if (!bitmapImageIsGif && EliteData.LimpetCount > 0 && textHtmlColor != "#ff00ff")
-                {
-                    try
-                    {
-                        using (var bitmap = myBitmap != null ? new Bitmap(myBitmap) : new Bitmap(256, 256))
-                        {
-                            using (var graphics = Graphics.FromImage(bitmap))
-                            {
-                                if (myBitmap == null)
-                                    graphics.Clear(Color.Black);
-
-                                var width = bitmap.Width; // assumes rectangular bitmap
-
-                                var fontContainerHeight = 100 * (width / 256.0);
-
-                                for (int adjustedSize = 60; adjustedSize >= 10; adjustedSize -= 5)
-                                {
-                                    using var testFont = new Font(drawFont.Name, adjustedSize, drawFont.Style);
-
-                                    var adjustedSizeNew =
-                                        graphics.MeasureString(EliteData.LimpetCount.ToString(), testFont);
-
-                                    if (fontContainerHeight >= adjustedSizeNew.Height)
-                                    {
-                                        var stringSize = graphics.MeasureString(EliteData.LimpetCount.ToString(),
-                                            testFont);
-
-                                        var x = (width - stringSize.Width) / 2.0;
-                                        var y = 28.0 * (width / 256.0);
-
-                                        graphics.DrawString(EliteData.LimpetCount.ToString(), testFont, textBrush,
-                                            (float) x, (float) y);
-
-                                        testFont.Dispose();
-
-                                        break;
-                                    }
-                                }
-                            }
-
-                            imgBase64 = BarRaider.SdTools.Tools.ImageToBase64(bitmap, true);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Instance.LogMessage(TracingLevel.FATAL, "Limpet HandleDisplay " + ex);
-                    }
-                }
                 if (!string.IsNullOrEmpty(imgBase64))
                     await Connection.SetImageAsync(imgBase64);
+                return;
             }
+
+            if (string.IsNullOrEmpty(topText) && quantityText == null)
+            {
+                if (!string.IsNullOrEmpty(imgBase64))
+                    await Connection.SetImageAsync(imgBase64);
+                return;
+            }
+
+            try
+            {
+                using (var bitmap = myBitmap != null ? new Bitmap(myBitmap) : new Bitmap(256, 256))
+                {
+                    using (var graphics = Graphics.FromImage(bitmap))
+                    {
+                        if (myBitmap == null)
+                            graphics.Clear(Color.Black);
+
+                        TextFit.DrawFittedText(graphics, topText, topColor, topPos, bold, bitmap.Width);
+                        TextFit.DrawFittedText(graphics, quantityText, quantityColor, bottomPos, bold, bitmap.Width);
+                    }
+
+                    imgBase64 = BarRaider.SdTools.Tools.ImageToBase64(bitmap, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Instance.LogMessage(TracingLevel.FATAL, "Limpet HandleDisplay " + ex);
+            }
+
+            if (!string.IsNullOrEmpty(imgBase64))
+                await Connection.SetImageAsync(imgBase64);
         }
 
         public Limpet(SDConnection connection, InitialPayload payload) : base(connection, payload)
@@ -321,10 +348,9 @@ namespace Elite.Buttons
             AsyncHelper.RunSync(HandleDisplay);
         }
 
-        public override void Dispose() 
+        public override void Dispose()
         {
             base.Dispose();
-            drawFont.Dispose();
 
             //Logger.Instance.LogMessage(TracingLevel.DEBUG, "Destructor called #1");
 
@@ -397,6 +423,15 @@ namespace Elite.Buttons
                 settings.SecondaryColor = "#ffffff";
             }
 
+            if (string.IsNullOrEmpty(settings.PrimaryTopTextColor)) settings.PrimaryTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.PrimaryTopTextVerticalPosition)) settings.PrimaryTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.PrimaryBottomTextVerticalPosition)) settings.PrimaryBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.PrimaryBold)) settings.PrimaryBold = "true";
+
+            if (string.IsNullOrEmpty(settings.SecondaryTopTextColor)) settings.SecondaryTopTextColor = "#ffffff";
+            if (string.IsNullOrEmpty(settings.SecondaryTopTextVerticalPosition)) settings.SecondaryTopTextVerticalPosition = "5";
+            if (string.IsNullOrEmpty(settings.SecondaryBottomTextVerticalPosition)) settings.SecondaryBottomTextVerticalPosition = "190";
+            if (string.IsNullOrEmpty(settings.SecondaryBold)) settings.SecondaryBold = "true";
 
             try
             {

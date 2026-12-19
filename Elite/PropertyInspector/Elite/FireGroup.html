@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -15,49 +15,9 @@
 <body>
     <div class="sdpi-wrapper">
 
-        <div class="sdpi-item" id="select_single">
-            <div class="sdpi-item-label">Fire Group</div>
-            <select class="sdpi-item-value select sdProperty" id="firegroup" oninput="setSettings()">
-                <option value="0">A</option>
-                <option value="1">B</option>
-                <option value="2">C</option>
-                <option value="3">D</option>
-                <option value="4">E</option>
-                <option value="5">F</option>
-                <option value="6">G</option>
-                <option value="7">H</option>
-            </select>
-        </div>
-
-        <div class="sdpi-item" id="dvPrimaryImage">
-            <div class="sdpi-item-label" onclick="clearFileName('primaryImage');">On Image</div>
-            <div class="sdpi-item-group file" id="filepickergroup1">
-                <input class="sdpi-item-value sdProperty sdFile" type="file" id="primaryImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
-                <label class="sdpi-file-info " for="primaryImage" id="primaryImageFilename">No file...</label>
-                <label class="sdpi-file-label" for="primaryImage">Choose file...</label>
-            </div>
-        </div>
-        <div class="sdpi-item" id="dvSecondaryImage">
-            <div class="sdpi-item-label" onclick="clearFileName('secondaryImage');">Off Image</div>
-            <div class="sdpi-item-group file" id="filepickergroup2">
-                <input class="sdpi-item-value sdProperty sdFile" type="file" id="secondaryImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
-                <label class="sdpi-file-info " for="secondaryImage" id="secondaryImageFilename">No file...</label>
-                <label class="sdpi-file-label" for="secondaryImage">Choose file...</label>
-            </div>
-        </div>
-
-        <div class="sdpi-item" id="dvTertiaryImage">
-            <div class="sdpi-item-label" onclick="clearFileName('tertiaryImage');">Disabled Image</div>
-            <div class="sdpi-item-group file" id="filepickergroup3">
-                <input class="sdpi-item-value sdProperty sdFile" type="file" id="tertiaryImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
-                <label class="sdpi-file-info " for="tertiaryImage" id="tertiaryImageFilename">No file...</label>
-                <label class="sdpi-file-label" for="tertiaryImage">Choose file...</label>
-            </div>
-        </div>
-
         <div class="sdpi-item" id="dvClickSound">
             <div class="sdpi-item-label" onclick="clearFileName('clickSound');">Sound</div>
-            <div class="sdpi-item-group file" id="filepickergroup3">
+            <div class="sdpi-item-group file" id="filepickergroup1">
                 <input class="sdpi-item-value sdProperty sdFile" type="file" id="clickSound" accept=".wav" oninput="setSettings()">
                 <label class="sdpi-file-info " for="clickSound" id="clickSoundFilename">No file...</label>
                 <label class="sdpi-file-label" for="clickSound">Choose file...</label>
@@ -66,13 +26,725 @@
 
         <div class="sdpi-item" id="dvErrorSound">
             <div class="sdpi-item-label" onclick="clearFileName('errorSound');">Disabled Sound</div>
-            <div class="sdpi-item-group file" id="filepickergroup5">
+            <div class="sdpi-item-group file" id="filepickergroup2">
                 <input class="sdpi-item-value sdProperty sdFile" type="file" id="errorSound" accept=".wav" oninput="setSettings()">
                 <label class="sdpi-file-info " for="errorSound" id="errorSoundFilename">No file...</label>
                 <label class="sdpi-file-label" for="errorSound">Choose file...</label>
             </div>
         </div>
 
+        <hr>
+
+        <!-- Enabled fire groups -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Enabled Groups</div>
+            <div class="sdpi-item-group">
+                <div type="checkbox" class="sdpi-item" id="dvEnableA">
+                    <div class="sdpi-item-label">A</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableA" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableA" class="sdpi-item-label"><span></span>Cycle to Fire Group A</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableB">
+                    <div class="sdpi-item-label">B</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableB" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableB" class="sdpi-item-label"><span></span>Cycle to Fire Group B</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableC">
+                    <div class="sdpi-item-label">C</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableC" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableC" class="sdpi-item-label"><span></span>Cycle to Fire Group C</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableD">
+                    <div class="sdpi-item-label">D</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableD" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableD" class="sdpi-item-label"><span></span>Cycle to Fire Group D</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableE">
+                    <div class="sdpi-item-label">E</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableE" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableE" class="sdpi-item-label"><span></span>Cycle to Fire Group E</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableF">
+                    <div class="sdpi-item-label">F</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableF" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableF" class="sdpi-item-label"><span></span>Cycle to Fire Group F</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableG">
+                    <div class="sdpi-item-label">G</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableG" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableG" class="sdpi-item-label"><span></span>Cycle to Fire Group G</label>
+                    </div>
+                </div>
+                <div type="checkbox" class="sdpi-item" id="dvEnableH">
+                    <div class="sdpi-item-label">H</div>
+                    <div class="sdpi-item-value">
+                        <input id="enableH" class="sdProperty sdCheckbox" type="checkbox" value="" oninput="setSettings()">
+                        <label for="enableH" class="sdpi-item-label"><span></span>Cycle to Fire Group H</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group A -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group A</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvAImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('aImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="aImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="aImage" id="aImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="aImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="aTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="aTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="aTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="aBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="aBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="aBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="aBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group B -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group B</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvBImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('bImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="bImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="bImage" id="bImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="bImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="bTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="bTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="bTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="bBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="bBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="bBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="bBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group C -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group C</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvCImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('cImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="cImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="cImage" id="cImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="cImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="cTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="cTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="cTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="cBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="cBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="cBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="cBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group D -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group D</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvDImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('dImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="dImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="dImage" id="dImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="dImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="dTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="dTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="dTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="dBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="dBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="dBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="dBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group E -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group E</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvEImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('eImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="eImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="eImage" id="eImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="eImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="eTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="eTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="eTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="eBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="eBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="eBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="eBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group F -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group F</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvFImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('fImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="fImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="fImage" id="fImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="fImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="fTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="fTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="fTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="fBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="fBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="fBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="fBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group G -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group G</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvGImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('gImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="gImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="gImage" id="gImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="gImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="gTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="gTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="gTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="gBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="gBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="gBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="gBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Fire Group H -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fire Group H</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvHImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('hImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="hImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="hImage" id="hImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="hImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="hTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="hTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="hTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="hBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="hBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="hBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="hBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Disabled (can't cycle fire groups right now) -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Disabled</div>
+            <div class="sdpi-item-group">
+                <div class="sdpi-item" id="dvDisabledImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('disabledImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="disabledImage" accept=".jpg,.jpeg,.png,.ico,.gif,.bmp,.tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="disabledImage" id="disabledImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="disabledImage">Choose file...</label>
+                    </div>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="disabledTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="disabledTopTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="disabledTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="disabledBottomText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="disabledBottomTextColor" oninput="setSettings()">
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bottom Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="disabledBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="disabledBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
 
     </div>
 </body>

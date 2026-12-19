@@ -3,6 +3,24 @@
 All notable changes to this fork, newest first. For what the plugin's buttons currently do, see [README.md](README.md).
 
 ---
+## New & Updated Features (v4.4.0)
+
+### 🆕 New: Image + Top/Bottom Text support for FSS, Toggle, Alarm, and Repeating Static
+These four buttons previously showed a single flat image per state (and Repeating Static had no image or text at all). They now use the same per-state Image + Top/Bottom Text (color, position, bold) pattern as the rest of the plugin — see [README: FSS](README.md#fss), [README: Toggle](README.md#toggle), [README: Alarm](README.md#alarm), [README: Static / Repeating Static](README.md#static--repeating-static).
+
+### 🆕 New: Fire Group redesigned — cycles only the groups you actually use, with per-group image and text
+Previously each Fire Group button targeted one fixed group and only cycled there. The button now has Enable A–H checkboxes, cycles forward through only the enabled groups (skipping ones you've disabled), and every group — plus a Disabled state — gets its own Image, Top/Bottom Text, and Bold toggle so the button's look changes with whichever group is actually selected in-game. See [README: Fire Group](README.md#fire-group).
+
+### 🛠️ Fixed: Fire Group could stop cycling entirely after this update
+A button configured before the Enable A–H checkboxes existed (or any other settings blob missing them) deserialized every group to disabled, so pressing it sent no keypresses at all. The button now treats "every group disabled" as "never configured" and re-enables all eight, matching a brand-new button.
+
+### 🆕 New: Limpet quantity now uses standard auto-fit text sizing, plus new Top Text field
+The large limpet-count number drew with a custom fixed-position, capped-at-60pt loop instead of the plugin's shared text-fitting logic. It now uses the same auto-fit sizing as every other text field, with a configurable vertical position (Enabled and Disabled states both default to the bottom edge). Both states also gained a free-text Top Text field (with its own color, position, and bold) independent of the quantity. See [README: Limpet](README.md#limpet).
+
+### 🎨 Improved: Static and Repeating Static now use the same Property Inspector card layout as every other redesigned button
+Their Image/Text fields were a flat list instead of being grouped in a titled card like the rest of the plugin's buttons.
+
+---
 ## New & Updated Features (v4.2.2)
 
 ### 🛠️ Fixed: Odyssey Ship Status could get stuck on No-Fire Zone (or blank)

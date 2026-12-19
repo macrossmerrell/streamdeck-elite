@@ -52,11 +52,6 @@
                     </div>
                 </div>
 
-                <div type="color" class="sdpi-item" id="dvPrimaryColor">
-                    <div class="sdpi-item-label">Color</div>
-                    <input class="sdpi-item-value sdProperty" type="color" id="primaryColor" oninput="setSettings()">
-                </div>
-
                 <div class="sdpi-item" id="dvClickSound">
                     <div class="sdpi-item-label" onclick="clearFileName('clickSound');">Sound</div>
                     <div class="sdpi-item-group file" id="filepickergroup3">
@@ -64,6 +59,63 @@
                         <label class="sdpi-file-info " for="clickSound" id="clickSoundFilename">No file...</label>
                         <label class="sdpi-file-label" for="clickSound">Choose file...</label>
                     </div>
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="primaryTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="primaryTopTextColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="primaryTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvPrimaryColor">
+                    <div class="sdpi-item-label">Quantity Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="primaryColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Quantity Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="primaryBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="primaryBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
                 </div>
 
             </div>
@@ -85,11 +137,6 @@
                     </div>
                 </div>
 
-                <div type="color" class="sdpi-item" id="dvSecondaryColor">
-                    <div class="sdpi-item-label">Color</div>
-                    <input class="sdpi-item-value sdProperty" type="color" id="secondaryColor" oninput="setSettings()">
-                </div>
-
                 <div class="sdpi-item" id="dvErrorSound">
                     <div class="sdpi-item-label" onclick="clearFileName('errorSound');">Sound</div>
                     <div class="sdpi-item-group file" id="filepickergroup4">
@@ -97,6 +144,63 @@
                         <label class="sdpi-file-info " for="errorSound" id="errorSoundFilename">No file...</label>
                         <label class="sdpi-file-label" for="errorSound">Choose file...</label>
                     </div>
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="secondaryTopText" oninput="setSettings()" rows="1" style="resize:vertical;"></textarea>
+                </div>
+
+                <div type="color" class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="secondaryTopTextColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Top Text Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="secondaryTopTextVerticalPosition" oninput="setSettings()">
+                        <option value="5" selected>Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvSecondaryColor">
+                    <div class="sdpi-item-label">Quantity Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="secondaryColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Quantity Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="secondaryBottomTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190" selected>Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="secondaryBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
                 </div>
 
             </div>

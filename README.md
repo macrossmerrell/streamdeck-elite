@@ -13,9 +13,9 @@ Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases · V
 ## Table of Contents
 
 - [Buttons](#buttons)
-  - [Navigation & Exploration](#navigation--exploration): [Advanced Route](#advanced-route) · [On Foot Exploration](#on-foot-exploration) · [Exobiology](#exobiology) · [Nav Target Info](#nav-target-info) · [Lat / Long](#lat--long) · [Heading / Altitude](#heading--altitude) · [Planet Info](#planet-info) · [Gravity](#gravity) · [Galaxy Search](#galaxy-search)
-  - [Ship State](#ship-state): [Odyssey Ship Status](#odyssey-ship-status) · [Supercruise Status](#supercruise-status) · [Hyperspace Status](#hyperspace-status) · [Alert](#alert)
-  - [Controls](#controls): [Toggle](#toggle) · [Static / Repeating Static](#static--repeating-static) · [Route](#route) · [Power Pips](#power-pips) · [Dial / Firegroup Dial](#dial--firegroup-dial)
+  - [Navigation & Exploration](#navigation--exploration): [Advanced Route](#advanced-route) · [On Foot Exploration](#on-foot-exploration) · [Exobiology](#exobiology) · [Nav Target Info](#nav-target-info) · [Lat / Long](#lat--long) · [Heading / Altitude](#heading--altitude) · [Planet Info](#planet-info) · [Gravity](#gravity) · [Galaxy Search](#galaxy-search) · [FSS](#fss)
+  - [Ship State](#ship-state): [Odyssey Ship Status](#odyssey-ship-status) · [Supercruise Status](#supercruise-status) · [Hyperspace Status](#hyperspace-status) · [Alert](#alert) · [Alarm](#alarm)
+  - [Controls](#controls): [Toggle](#toggle) · [Static / Repeating Static](#static--repeating-static) · [Route](#route) · [Power Pips](#power-pips) · [Fire Group](#fire-group) · [Limpet](#limpet) · [Dial / Firegroup Dial](#dial--firegroup-dial)
 - [Optional Button Images](#optional-button-images)
 - [Automatic Profile Switching](#automatic-profile-switching)
 - [Installation](#installation)
@@ -211,6 +211,13 @@ Opens a web browser to an external database page for your current location. Auto
 
 > **Tip:** Place multiple Galaxy Search buttons side by side, each set to a different service, for one-press access to all three databases.
 
+### FSS
+Enters or exits the Full Spectrum Scanner from supercruise with a single press, automatically handling the Analysis Mode switch the FSS requires. Shows which of three states you're currently in: **Engaged** (in the FSS), **Enabled** (in supercruise, FSS available), **Disabled** (not in supercruise).
+
+- Each state has its own Image, Top/Bottom Text (color, position), and Bold toggle
+- "Don't switch to combat mode" option — skip the Combat Mode toggle when leaving the FSS
+- Click sound and error sound (played if the FSS can't be entered)
+
 ---
 ## 🚀 Ship State
 
@@ -262,6 +269,15 @@ A single button that monitors multiple danger conditions simultaneously and cycl
 
 Each alert has its own configurable image, text, text color, text position, bold setting, and timeout duration. Image must be set for alerts to work. When no alerts are active, the button shows a configurable default state (image + text).
 
+### Alarm
+Shows a Normal vs. Alarm state for four combat-support functions, so the button itself warns you the moment it's needed, rather than making you remember to check.
+
+- **Highest Threat** / **Chaff** — switches to Alarm while Under Attack
+- **Heat Sink** — switches to Alarm while Overheating
+- **Shield Cell Bank** — switches to Alarm while Shields are down
+- Each state (Normal / Alarm) has its own Image, Top/Bottom Text (color, position), and Bold toggle
+- Optional click sound
+
 ---
 ## 🎛️ Controls
 
@@ -270,6 +286,7 @@ Reflects the on/off (or, for Lights, three-state) status of a game toggle functi
 
 - **Lights** now recognizes the SRV's third headlight state (On / High Beam / Off). An optional **SRV High Beam Image** is shown only while in the SRV with high beam active; ships, fighters, and every other Toggle function are unaffected.
 - **Genetic Sampler** shows button state change when the sampler is deployed or stowed.
+- Every state (On / Off / SRV High Beam) has its own Image, Top/Bottom Text (color, position), and Bold toggle
 
 ### Static / Repeating Static
 General-purpose hotkey buttons that fire a game key binding, with no state feedback. See [docs/legacy.md](docs/legacy.md) for the difference between Static (fire-and-forget), Repeating Static (held-key), and how multi-action buttons use them.
@@ -288,6 +305,26 @@ Shows Remaining Jumps In Route for a simple, single-stat FSD route readout (for 
 
 ### Power Pips
 Controls the power distributor: Reset, System, Engines, Weapons. A long press on a button sets the power distributor to 4 pips.
+
+- Each power channel has its own **MAX Pips** background (full power), **Default** background (below max, also used as the fallback for any section left blank), and pip/half-pip/no-pip colors
+- The System channel also has a dedicated **Alarm** background, shown whenever System power isn't maxed *and* you're under attack
+
+### Fire Group
+Cycles forward only through the fire groups you actually use in-game, skipping any group you've disabled — rather than always cycling through every one of the 8 possible groups regardless of what's actually set up on your ship.
+
+- Enable/disable checkboxes for Fire Groups A–H — the button only cycles into enabled groups, and always displays whichever group is actually selected in-game, even if that group isn't one of the enabled ones
+- Each of the 8 groups, plus a Disabled state (shown on foot, in an SRV, docked, landed, gear down, or mid-jump), has its own Image, Top/Bottom Text (color, position), and Bold toggle
+- Click sound and error sound (played when no enabled group can be reached)
+
+> **Note:** Elite Dangerous's journal and Status.json never expose which weapons are assigned to which fire group, or how many groups are actually configured on your ship — only the currently selected index. The plugin can't detect this on its own, which is why the Enable A–H checkboxes exist: they tell it which groups you actually use.
+
+### Limpet
+Fires limpets and shows your current limpet count directly on the key.
+
+- **Enabled** — you have limpets and nothing is blocking firing them; **Disabled** — out of limpets, or on foot, in an SRV, docked, landed, gear down, or mid-jump
+- The limpet count uses the same auto-fit text sizing as the rest of the plugin's text buttons, with a configurable position (defaults to the bottom edge)
+- Each state also has its own free-text Top Text field (with its own color and position) and a Bold toggle, independent of the limpet count
+- Optional per-state Image and click/error sound
 
 ### Dial / Firegroup Dial
 For the 4 dials on the Stream Deck+ model. See [docs/legacy.md](docs/legacy.md) for the full rotate/press/touch binding behaviour and the Firegroup Dial's firegroup-selection variant.
