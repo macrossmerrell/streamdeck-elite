@@ -32,6 +32,21 @@
     },
     {
       "Icon": "Images/icon",
+      "Name": "Ship Vitals Button",
+      "States": [
+        {
+          "Image": "Images/Default",
+          "TitleAlignment": "bottom",
+          "FontSize": "8"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Elite Dangerous Ship Vitals - hull, cargo, fuel, heat, shields",
+      "UUID": "com.mhwlng.elite.shipvitals",
+      "PropertyInspectorPath": "PropertyInspector/Elite/ShipVitals.html"
+    },
+    {
+      "Icon": "Images/icon",
       "Name": "Route Advanced Button",
       "States": [
         {
@@ -376,7 +391,7 @@
   "Name": "Elite Dangerous",
   "Icon": "Images/pluginIcon",
   "URL": "https://github.com/macrossmerrell/streamdeck-elite",
-  "Version": "4.4.0",
+  "Version": "4.5.0",
   "CodePath": "com.mhwlng.elite",
   "Category": "Elite Dangerous",
   "CategoryIcon": "Images/categoryIcon",

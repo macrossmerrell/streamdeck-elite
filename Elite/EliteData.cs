@@ -44,6 +44,14 @@ namespace Elite
         public static double UnladenMass { get; set; }
         public static double BaseJumpRange { get; set; }
 
+        // Hull health (0.0-1.0) - baseline from Loadout (fires on launch/respawn/module change),
+        // refined live by the HullDamage event (fires whenever hull health actually changes).
+        public static double HullHealth { get; set; } = 1.0;
+
+        // Max cargo tonnage the current ship can hold, from Loadout - paired with
+        // StatusData.Cargo (current tonnage, from Status.json) to get a cargo-full percentage.
+        public static int CargoCapacity { get; set; }
+
         // The game doesn't write out a live "current jump range" anywhere in the journal - the
         // closest it gives us is BaseJumpRange (Loadout's MaxJumpRange: best case, empty cargo,
         // fuel for one jump) and UnladenMass (hull + modules only, from that same event).
@@ -541,6 +549,9 @@ namespace Elite
                     var loadoutInfo = (LoadoutEvent.LoadoutEventArgs)e;
 
                     EliteData.UnladenMass = loadoutInfo.UnladenMass;
+                    EliteData.HullHealth = loadoutInfo.HullHealth;
+                    EliteData.CargoCapacity = loadoutInfo.CargoCapacity;
+                    StatusData.FuelCapacity = loadoutInfo.FuelCapacity?.Main ?? StatusData.FuelCapacity;
 
                     if (loadoutInfo.MaxJumpRange > 0)
                     {
@@ -574,6 +585,13 @@ namespace Elite
                     }
                     EliteData.RemainingJumpsAtJumpStart = null;
                     EliteData.CurrentStarPos = fsdJumpInfo.StarPos;
+                    break;
+
+                case "HullDamage":
+                    //When written: whenever hull health changes (combat damage, repair, etc.)
+                    var hullDamageInfo = (HullDamageEvent.HullDamageEventArgs)e;
+
+                    EliteData.HullHealth = hullDamageInfo.Health;
                     break;
 
                 case "CarrierJump":

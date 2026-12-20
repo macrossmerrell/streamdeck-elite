@@ -3,6 +3,24 @@
 All notable changes to this fork, newest first. For what the plugin's buttons currently do, see [README.md](README.md).
 
 ---
+## New & Updated Features (v4.5.0)
+
+### 🆕 New: Ship Vitals button
+A new cycling status button covering five live ship readouts — Hull %, Cargo %, Fuel %, Heat, and Shields — each independently enabled so the button can show just one stat or rotate through several. See [README: Ship Vitals](README.md#ship-vitals).
+
+### 🆕 New: Hull Critical tier
+Hull now has two configurable thresholds instead of one — Warning (default 50%, now orange) and a new Critical tier (default 20%, red) — each with its own image and color, so a badly damaged hull looks visibly different from a merely damaged one.
+
+### 🛠️ Fixed: Heat showed a meaningless reading in the ship
+Elite Dangerous's own status data only reports a numeric temperature while on foot (suit temperature) — there's no ship heat percentage exposed anywhere in the journal/status files. Heat now shows a Normal / Overheating state driven by the game's own Overheating flag, which is the only ship-heat signal that actually exists, instead of a frozen/incorrect number.
+
+### 🆕 New: Heat interrupts Ship Vitals auto-rotate while Overheating
+If Heat is enabled, the button now jumps straight to it and pauses rotation the moment you start overheating, so you don't have to wait for the cycle to come back around. Once it clears, the button resets and resumes rotating like it was freshly loaded.
+
+### 🛠️ Fixed: An item with no image configured looked "inactive"
+Ship Vitals (and the same underlying pattern used elsewhere) fell back to the button's "Inactive Image" whenever the currently-shown item had no image of its own configured — making a perfectly normal reading look like the whole button had gone inactive. An unconfigured item now just draws on a plain background instead.
+
+---
 ## New & Updated Features (v4.4.0)
 
 ### 🆕 New: Image + Top/Bottom Text support for FSS, Toggle, Alarm, and Repeating Static

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover">
+    <meta name=apple-mobile-web-app-capable content=yes>
+    <meta name=apple-mobile-web-app-status-bar-style content=black>
+    <title>Mhwlng's Elite</title>
+    <link rel="stylesheet" href="../sdpi.css">
+    <link rel="stylesheet" href="../jquery.highlight-within-textarea.css">
+    <script src="../sdtools.common.js"></script>
+    <script src="../jquery-3.3.1.min.js"></script>
+    <script src="../jquery.highlight-within-textarea.js"></script>
+</head>
+<body>
+    <div class="sdpi-wrapper">
+
+        <div class="sdpi-item" id="dvAutoRotateEnabled">
+            <div class="sdpi-item-label">Auto Rotate</div>
+            <select class="sdpi-item-value select sdProperty" id="autoRotateEnabled" oninput="setSettings()">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+            </select>
+        </div>
+
+        <div class="sdpi-item" id="dvAutoRotateSeconds">
+            <div class="sdpi-item-label">Rotate Every (sec)</div>
+            <input class="sdpi-item-value sdProperty" type="number" id="autoRotateSeconds"
+                   min="1" max="120" step="1" oninput="setSettings()">
+        </div>
+
+        <hr>
+
+        <!-- ===================== Hull ===================== -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Hull</div>
+            <div class="sdpi-item-group">
+
+                <div class="sdpi-item" id="dvHullEnabled">
+                    <div class="sdpi-item-label">Enabled</div>
+                    <select class="sdpi-item-value select sdProperty" id="hullEnabled" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvHullLabelText">
+                    <div class="sdpi-item-label">Label Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="hullLabelText" oninput="setSettings()" rows="1" style="resize:vertical;">HULL</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvHullLabelTextVerticalPosition">
+                    <div class="sdpi-item-label">Label Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="hullLabelTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHullLabelColor">
+                    <div class="sdpi-item-label">Label Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="hullLabelColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvHullImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('hullImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="hullImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="hullImage" id="hullImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="hullImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div class="sdpi-item" id="dvHullWarningImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('hullWarningImage');">Warning Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="hullWarningImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="hullWarningImage" id="hullWarningImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="hullWarningImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHullColor">
+                    <div class="sdpi-item-label">Value Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="hullColor" oninput="setSettings()">
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHullWarningColor">
+                    <div class="sdpi-item-label">Warning Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="hullWarningColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvHullWarningThreshold">
+                    <div class="sdpi-item-label">Warning Below (%)</div>
+                    <input class="sdpi-item-value sdProperty" type="number" id="hullWarningThreshold" min="1" max="99" step="1" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvHullCriticalImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('hullCriticalImage');">Critical Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="hullCriticalImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="hullCriticalImage" id="hullCriticalImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="hullCriticalImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHullCriticalColor">
+                    <div class="sdpi-item-label">Critical Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="hullCriticalColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvHullCriticalThreshold">
+                    <div class="sdpi-item-label">Critical Below (%)</div>
+                    <input class="sdpi-item-value sdProperty" type="number" id="hullCriticalThreshold" min="1" max="99" step="1" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvHullTextVerticalPosition">
+                    <div class="sdpi-item-label">Value Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="hullTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvHullTextBold">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="hullTextBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===================== Cargo ===================== -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Cargo</div>
+            <div class="sdpi-item-group">
+
+                <div class="sdpi-item" id="dvCargoEnabled">
+                    <div class="sdpi-item-label">Enabled</div>
+                    <select class="sdpi-item-value select sdProperty" id="cargoEnabled" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvCargoLabelText">
+                    <div class="sdpi-item-label">Label Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="cargoLabelText" oninput="setSettings()" rows="1" style="resize:vertical;">CARGO</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvCargoLabelTextVerticalPosition">
+                    <div class="sdpi-item-label">Label Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="cargoLabelTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvCargoLabelColor">
+                    <div class="sdpi-item-label">Label Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="cargoLabelColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvCargoImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('cargoImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="cargoImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="cargoImage" id="cargoImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="cargoImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div class="sdpi-item" id="dvCargoWarningImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('cargoWarningImage');">Warning Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="cargoWarningImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="cargoWarningImage" id="cargoWarningImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="cargoWarningImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvCargoColor">
+                    <div class="sdpi-item-label">Value Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="cargoColor" oninput="setSettings()">
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvCargoWarningColor">
+                    <div class="sdpi-item-label">Warning Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="cargoWarningColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvCargoWarningThreshold">
+                    <div class="sdpi-item-label">Warning At/Above (%)</div>
+                    <input class="sdpi-item-value sdProperty" type="number" id="cargoWarningThreshold" min="1" max="100" step="1" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvCargoTextVerticalPosition">
+                    <div class="sdpi-item-label">Value Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="cargoTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvCargoTextBold">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="cargoTextBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===================== Fuel ===================== -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Fuel</div>
+            <div class="sdpi-item-group">
+
+                <div class="sdpi-item" id="dvFuelEnabled">
+                    <div class="sdpi-item-label">Enabled</div>
+                    <select class="sdpi-item-value select sdProperty" id="fuelEnabled" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvFuelLabelText">
+                    <div class="sdpi-item-label">Label Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="fuelLabelText" oninput="setSettings()" rows="1" style="resize:vertical;">FUEL</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvFuelLabelTextVerticalPosition">
+                    <div class="sdpi-item-label">Label Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="fuelLabelTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvFuelLabelColor">
+                    <div class="sdpi-item-label">Label Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="fuelLabelColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvFuelImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('fuelImage');">Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="fuelImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="fuelImage" id="fuelImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="fuelImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div class="sdpi-item" id="dvFuelWarningImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('fuelWarningImage');">Warning Image (Low Fuel)</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="fuelWarningImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="fuelWarningImage" id="fuelWarningImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="fuelWarningImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvFuelColor">
+                    <div class="sdpi-item-label">Value Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="fuelColor" oninput="setSettings()">
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvFuelWarningColor">
+                    <div class="sdpi-item-label">Warning Color (Low Fuel)</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="fuelWarningColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvFuelTextVerticalPosition">
+                    <div class="sdpi-item-label">Value Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="fuelTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvFuelTextBold">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="fuelTextBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===================== Heat ===================== -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Heat</div>
+            <div class="sdpi-item-group">
+
+                <div class="sdpi-item" id="dvHeatEnabled">
+                    <div class="sdpi-item-label">Enabled</div>
+                    <select class="sdpi-item-value select sdProperty" id="heatEnabled" oninput="setSettings()">
+                        <option value="false">No</option>
+                        <option value="true">Yes</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvHeatLabelText">
+                    <div class="sdpi-item-label">Label Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="heatLabelText" oninput="setSettings()" rows="1" style="resize:vertical;">HEAT</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvHeatLabelTextVerticalPosition">
+                    <div class="sdpi-item-label">Label Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="heatLabelTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHeatLabelColor">
+                    <div class="sdpi-item-label">Label Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="heatLabelColor" oninput="setSettings()">
+                </div>
+
+                <!-- Normal state -->
+                <div class="sdpi-item" id="dvHeatNormalText">
+                    <div class="sdpi-item-label">Normal Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="heatNormalText" oninput="setSettings()" rows="1" style="resize:vertical;">NORMAL</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvHeatImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('heatImage');">Normal Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="heatImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="heatImage" id="heatImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="heatImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHeatColor">
+                    <div class="sdpi-item-label">Normal Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="heatColor" oninput="setSettings()">
+                </div>
+
+                <!-- Overheating state -->
+                <div class="sdpi-item" id="dvHeatOverheatingText">
+                    <div class="sdpi-item-label">Overheating Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="heatOverheatingText" oninput="setSettings()" rows="1" style="resize:vertical;">OVERHEATING</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvHeatWarningImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('heatWarningImage');">Overheating Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="heatWarningImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="heatWarningImage" id="heatWarningImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="heatWarningImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvHeatWarningColor">
+                    <div class="sdpi-item-label">Overheating Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="heatWarningColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvHeatTextVerticalPosition">
+                    <div class="sdpi-item-label">Value Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="heatTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvHeatTextBold">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="heatTextBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===================== Shields ===================== -->
+        <div type="group" class="sdpi-item">
+            <div class="sdpi-item-label">Shields</div>
+            <div class="sdpi-item-group">
+
+                <div class="sdpi-item" id="dvShieldsEnabled">
+                    <div class="sdpi-item-label">Enabled</div>
+                    <select class="sdpi-item-value select sdProperty" id="shieldsEnabled" oninput="setSettings()">
+                        <option value="false">No</option>
+                        <option value="true">Yes</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvShieldsLabelText">
+                    <div class="sdpi-item-label">Label Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="shieldsLabelText" oninput="setSettings()" rows="1" style="resize:vertical;">SHIELDS</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvShieldsLabelTextVerticalPosition">
+                    <div class="sdpi-item-label">Label Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="shieldsLabelTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvShieldsLabelColor">
+                    <div class="sdpi-item-label">Label Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="shieldsLabelColor" oninput="setSettings()">
+                </div>
+
+                <div class="sdpi-item" id="dvShieldsTextVerticalPosition">
+                    <div class="sdpi-item-label">Value Position</div>
+                    <select class="sdpi-item-value select sdProperty" id="shieldsTextVerticalPosition" oninput="setSettings()">
+                        <option value="5">Very Top</option>
+                        <option value="14">Top</option>
+                        <option value="34">Top-Middle</option>
+                        <option value="60">Upper Middle</option>
+                        <option value="80">Center</option>
+                        <option value="100">Lower Middle</option>
+                        <option value="128">Bottom</option>
+                        <option value="144">Lower Bottom</option>
+                        <option value="160">Very Bottom</option>
+                        <option value="175">Near Edge</option>
+                        <option value="190">Edge</option>
+                    </select>
+                </div>
+
+                <div class="sdpi-item" id="dvShieldsTextBold">
+                    <div class="sdpi-item-label">Bold</div>
+                    <select class="sdpi-item-value select sdProperty" id="shieldsTextBold" oninput="setSettings()">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <!-- Up state -->
+                <div class="sdpi-item" id="dvShieldsUpText">
+                    <div class="sdpi-item-label">Up Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="shieldsUpText" oninput="setSettings()" rows="1" style="resize:vertical;">UP</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvShieldsUpImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('shieldsUpImage');">Up Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="shieldsUpImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="shieldsUpImage" id="shieldsUpImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="shieldsUpImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvShieldsUpColor">
+                    <div class="sdpi-item-label">Up Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="shieldsUpColor" oninput="setSettings()">
+                </div>
+
+                <!-- Down state -->
+                <div class="sdpi-item" id="dvShieldsDownText">
+                    <div class="sdpi-item-label">Down Text</div>
+                    <textarea class="sdpi-item-value sdProperty" id="shieldsDownText" oninput="setSettings()" rows="1" style="resize:vertical;">DOWN</textarea>
+                </div>
+
+                <div class="sdpi-item" id="dvShieldsDownImage">
+                    <div class="sdpi-item-label" onclick="clearFileName('shieldsDownImage');">Down Image</div>
+                    <div class="sdpi-item-group file">
+                        <input class="sdpi-item-value sdProperty sdFile" type="file" id="shieldsDownImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                        <label class="sdpi-file-info" for="shieldsDownImage" id="shieldsDownImageFilename">No file...</label>
+                        <label class="sdpi-file-label" for="shieldsDownImage">Choose file...</label>
+                    </div>
+                </div>
+
+                <div type="color" class="sdpi-item" id="dvShieldsDownColor">
+                    <div class="sdpi-item-label">Down Color</div>
+                    <input class="sdpi-item-value sdProperty" type="color" id="shieldsDownColor" oninput="setSettings()">
+                </div>
+
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="sdpi-item" id="dvInactiveImage">
+            <div class="sdpi-item-label" onclick="clearFileName('inactiveImage');">Inactive Image</div>
+            <div class="sdpi-item-group file" id="filepickergroupInactive">
+                <input class="sdpi-item-value sdProperty sdFile" type="file" id="inactiveImage" accept=".jpg, .jpeg, .png, .ico, .gif, .bmp, .tiff" oninput="setSettings()">
+                <label class="sdpi-file-info " for="inactiveImage" id="inactiveImageFilename">No file...</label>
+                <label class="sdpi-file-label" for="inactiveImage">Choose file...</label>
+            </div>
+        </div>
+
+        <div class="sdpi-item" id="dvClickSound">
+            <div class="sdpi-item-label" onclick="clearFileName('clickSound');">Sound</div>
+            <div class="sdpi-item-group file" id="filepickergroup1">
+                <input class="sdpi-item-value sdProperty sdFile" type="file" id="clickSound" accept=".wav" oninput="setSettings()">
+                <label class="sdpi-file-info " for="clickSound" id="clickSoundFilename">No file...</label>
+                <label class="sdpi-file-label" for="clickSound">Choose file...</label>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

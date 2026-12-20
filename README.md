@@ -14,7 +14,7 @@ Latest Release: https://github.com/macrossmerrell/streamdeck-elite/releases · V
 
 - [Buttons](#buttons)
   - [Navigation & Exploration](#navigation--exploration): [Advanced Route](#advanced-route) · [On Foot Exploration](#on-foot-exploration) · [Exobiology](#exobiology) · [Nav Target Info](#nav-target-info) · [Lat / Long](#lat--long) · [Heading / Altitude](#heading--altitude) · [Planet Info](#planet-info) · [Gravity](#gravity) · [Galaxy Search](#galaxy-search) · [FSS](#fss)
-  - [Ship State](#ship-state): [Odyssey Ship Status](#odyssey-ship-status) · [Supercruise Status](#supercruise-status) · [Hyperspace Status](#hyperspace-status) · [Alert](#alert) · [Alarm](#alarm)
+  - [Ship State](#ship-state): [Odyssey Ship Status](#odyssey-ship-status) · [Supercruise Status](#supercruise-status) · [Hyperspace Status](#hyperspace-status) · [Alert](#alert) · [Alarm](#alarm) · [Ship Vitals](#ship-vitals)
   - [Controls](#controls): [Toggle](#toggle) · [Static / Repeating Static](#static--repeating-static) · [Route](#route) · [Power Pips](#power-pips) · [Fire Group](#fire-group) · [Limpet](#limpet) · [Dial / Firegroup Dial](#dial--firegroup-dial)
 - [Optional Button Images](#optional-button-images)
 - [Automatic Profile Switching](#automatic-profile-switching)
@@ -277,6 +277,18 @@ Shows a Normal vs. Alarm state for four combat-support functions, so the button 
 - **Shield Cell Bank** — switches to Alarm while Shields are down
 - Each state (Normal / Alarm) has its own Image, Top/Bottom Text (color, position), and Bold toggle
 - Optional click sound
+
+### Ship Vitals
+Cycles through five live ship readouts, each independently enabled so the button can show just one stat or rotate through several (optional auto-rotate timer, skips disabled items entirely).
+
+- **Hull** — hull integrity %, with independent Warning (default 50%) and Critical (default 20%) thresholds, each with its own image and color
+- **Cargo** — cargo hold fill %, with a configurable "nearly full" warning threshold (default 90%)
+- **Fuel** — main tank fill %, warning state driven by the game's own Low Fuel flag
+- **Heat** — Normal / Overheating state (the game doesn't expose a numeric ship heat value outside of a suit, so this reflects the Overheating flag directly). While Overheating, the button interrupts whatever's showing and pins the display to Heat, pausing auto-rotate; once it clears, the button resets and resumes like freshly loaded
+- **Shields** — Up / Down state
+
+![Hull and Heat](https://github.com/macrossmerrell/streamdeck-elite/blob/master/Elite/Images/Examples/Heat%20and%20hull.png)
+![Cargo](https://github.com/macrossmerrell/streamdeck-elite/blob/master/Elite/Images/Examples/cargo.png)
 
 ---
 ## 🎛️ Controls
