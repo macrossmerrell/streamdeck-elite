@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using BarRaider.SdTools;
 using Newtonsoft.Json;
@@ -529,13 +530,45 @@ namespace Elite.Buttons
 
         // ===================== drawing =====================
 
+        private async Task ShowInactive()
+        {
+            if (_inactiveImage != null)
+            {
+                await Connection.SetImageAsync(_inactiveFile);
+                return;
+            }
+
+            // No Inactive Image configured - still need to overwrite whatever was drawn last
+            // rather than leaving a stale "active" frame on screen.
+            try
+            {
+                using (var bitmap = new Bitmap(256, 256))
+                using (var graphics = Graphics.FromImage(bitmap))
+                {
+                    graphics.Clear(Color.Black);
+                    await Connection.SetImageAsync(BarRaider.SdTools.Tools.ImageToBase64(bitmap, true));
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Instance.LogMessage(TracingLevel.FATAL, "ShipVitals ShowInactive " + ex);
+            }
+        }
+
         private async Task HandleDisplay()
         {
             // Not meaningful while on foot - no ship to report on
             if (EliteData.StatusData.OnFoot)
             {
-                if (_inactiveImage != null)
-                    await Connection.SetImageAsync(_inactiveFile);
+                await ShowInactive();
+                return;
+            }
+
+            // Nothing enabled - there's no option to land on, so show inactive rather than
+            // leaving whatever was last drawn on screen.
+            if (!OptionOrder.Any(IsOptionEnabled))
+            {
+                await ShowInactive();
                 return;
             }
 
