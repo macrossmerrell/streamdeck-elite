@@ -1,6 +1,6 @@
 # streamdeck-elite
 
-![Elgato Stream Deck and Flight Instrument Panel](https://i.imgur.com/bE2ODlF.jpg)
+![Stream Deck Example](https://github.com/macrossmerrell/streamdeck-elite/blob/master/Elite/Images/Examples/Stream%20Deck%20Example.png)
 
 A Stream Deck plugin for Elite Dangerous. This is a custom fork of [mhwlng's original project](https://github.com/mhwlng/streamdeck-elite) and [DrFr33ze's .NET 10 conversion](https://github.com/DrFr33ze/streamdeck-elite), with Automatic Profile Switching instructions from CMDR Galyock. 
 
